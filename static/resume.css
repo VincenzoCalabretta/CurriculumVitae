@@ -1,48 +1,48 @@
 /* ═══════════════════════════════════════════════════════════════
    resume.css — Professional B&W CV Theme
+   Inspired by the LaTeX original (tgpagella, multicol, tight margins)
    Typefaces: EB Garamond (body), Libre Baskerville (headings),
-              JetBrains Mono (code/contact)
+              JetBrains Mono (code / dates / contact)
    ═══════════════════════════════════════════════════════════════ */
 
 /* ── TOKENS ──────────────────────────────────────────────────── */
 :root {
-    --black:       #0a0a0a;
-    --ink:         #1a1a1a;
-    --mid:         #4a4a4a;
-    --rule:        #c8c8c8;
-    --rule-light:  #e4e4e4;
-    --white:       #ffffff;
-    --paper:       #fafafa;
+    --black:      #000000;
+    --ink:        #111111;
+    --mid:        #444444;
+    --light:      #777777;
+    --rule:       #b0b0b0;
+    --rule-light: #d8d8d8;
+    --bg:         #ffffff;
 
-    --font-serif:  'EB Garamond', 'Palatino Linotype', Georgia, serif;
-    --font-display:'Libre Baskerville', 'Times New Roman', serif;
-    --font-mono:   'JetBrains Mono', 'Courier New', monospace;
+    --font-serif:   'EB Garamond', 'Palatino Linotype', Georgia, serif;
+    --font-display: 'Libre Baskerville', 'Times New Roman', serif;
+    --font-mono:    'JetBrains Mono', 'Courier New', monospace;
 
-    --size-base:   10.5pt;
-    --size-sm:     9pt;
-    --size-xs:     8pt;
-    --size-h1:     26pt;
-    --size-h2:     11pt;
-    --size-h3:     10.5pt;
+    /* Sizes intentionally small — matches 9pt LaTeX original */
+    --sz-base:  9.5pt;
+    --sz-sm:    8.5pt;
+    --sz-xs:    7.8pt;
+    --sz-h1:    22pt;
+    --sz-h2:    8.5pt;   /* uppercase small caps section titles */
+    --sz-h3:    9.5pt;
 
-    --lead:        1.55;
-    --section-gap: 1.8rem;
-    --entry-gap:   1.1rem;
+    --lead:     1.4;
 
-    --page-w:      210mm;
-    --margin-x:    18mm;
-    --margin-y:    16mm;
+    /* Page geometry matching \usepackage[margin=0.5in] */
+    --margin-x: 13mm;
+    --margin-y: 10mm;
+    --page-w:   210mm;
+
+    --gap-section: 0.65rem;
+    --gap-entry:   0.5rem;
 }
 
-/* ── RESET & BASE ────────────────────────────────────────────── */
-*, *::before, *::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
+/* ── RESET ───────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html {
-    font-size: var(--size-base);
+    font-size: var(--sz-base);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
 }
@@ -52,7 +52,7 @@ body {
     font-size: 1rem;
     line-height: var(--lead);
     color: var(--ink);
-    background: var(--paper);
+    background: var(--bg);
 }
 
 main {
@@ -63,371 +63,388 @@ main {
 
 /* ── PRINT ───────────────────────────────────────────────────── */
 @media print {
-    :root { --size-base: 9.5pt; }
-    html, body { background: white; }
-    main { padding: 14mm 16mm; max-width: none; }
-    .cv-section { page-break-inside: avoid; }
-    .cv-entry   { page-break-inside: avoid; }
+    html, body { background: white; font-size: 9pt; }
+    main { padding: 10mm 13mm; max-width: none; }
+    .cv-section, .cv-entry, .cv-org-block { page-break-inside: avoid; }
     a { color: inherit; text-decoration: none; }
 }
 
-/* ── TYPOGRAPHY PRIMITIVES ───────────────────────────────────── */
-h1, h2, h3, h4 {
-    font-family: var(--font-display);
-    font-weight: 700;
-    color: var(--black);
-    line-height: 1.2;
-}
-
-p { margin: 0; }
-
-a {
-    color: var(--black);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-}
-
-a:hover { text-decoration-thickness: 2px; }
-
-code, .cv-mono {
-    font-family: var(--font-mono);
-    font-size: 0.82em;
-    color: var(--ink);
-    letter-spacing: -0.01em;
-}
-
+/* ── BASE TYPOGRAPHY ─────────────────────────────────────────── */
+h1, h2, h3 { font-family: var(--font-display); color: var(--black); line-height: 1.15; }
+p  { margin: 0; }
+a  { color: var(--black); text-decoration: underline; text-underline-offset: 2px; }
+code { font-family: var(--font-mono); font-size: 0.83em; color: var(--ink); }
 strong { font-weight: 600; }
-em     { font-style: italic; }
+em { font-style: italic; }
+
+ul, ol { list-style: none; margin: 0; padding: 0; }
 
 /* ── HEADER ──────────────────────────────────────────────────── */
 .cv-header {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: end;
-    gap: 1.5rem;
-    padding-bottom: 1rem;
-    margin-bottom: 1.4rem;
-    border-bottom: 2px solid var(--black);
+    padding-bottom: 0.45rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 1.5px solid var(--black);
+}
+
+.cv-header__top {
+    margin-bottom: 0.25rem;
 }
 
 .cv-header h1 {
-    font-size: var(--size-h1);
+    font-size: var(--sz-h1);
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     line-height: 1;
-    margin-bottom: 0.3rem;
+    display: inline;
 }
 
 .cv-header__label {
-    font-family: var(--font-serif);
-    font-size: 0.97rem;
-    font-style: italic;
-    color: var(--mid);
-    letter-spacing: 0.01em;
-}
-
-.cv-header__contact {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 0.18rem;
-}
-
-.contact-item {
-    display: flex;
-    align-items: baseline;
-    gap: 0.45rem;
-}
-
-.contact-label {
-    font-family: var(--font-display);
-    font-size: var(--size-xs);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--mid);
-    min-width: 4.5rem;
-    text-align: right;
-}
-
-/* ── SUMMARY ─────────────────────────────────────────────────── */
-.cv-summary {
-    border-bottom: 1px solid var(--rule);
-}
-
-.cv-summary p {
-    font-size: 1rem;
-    line-height: 1.6;
-    color: var(--ink);
-    max-width: 72ch;
-}
-
-/* ── SECTIONS ────────────────────────────────────────────────── */
-.cv-section {
-    margin-bottom: var(--section-gap);
-    padding-bottom: var(--section-gap);
-    border-bottom: 1px solid var(--rule-light);
-}
-
-.cv-section:last-child {
-    margin-bottom: 0;
-    padding-bottom: 0;
-    border-bottom: none;
-}
-
-.cv-section__title {
-    font-family: var(--font-display);
-    font-size: var(--size-h2);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--black);
-    margin-bottom: 0.8rem;
-    padding-bottom: 0.35rem;
-    border-bottom: 1px solid var(--rule);
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-}
-
-.cv-section__title::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    /* subtle extension — the border-bottom already draws the line */
-}
-
-.cv-section__body {
-    padding-left: 0;
-}
-
-/* ── CV ENTRIES (Experience, Education) ──────────────────────── */
-.cv-entry {
-    margin-bottom: var(--entry-gap);
-    padding-bottom: var(--entry-gap);
-    border-bottom: 1px dotted var(--rule-light);
-}
-
-.cv-entry:last-child {
-    margin-bottom: 0;
-    padding-bottom: 0;
-    border-bottom: none;
-}
-
-.cv-entry__header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1rem;
-    margin-bottom: 0.35rem;
-}
-
-.cv-entry__meta {
-    flex: 1;
-}
-
-.cv-entry__title {
-    font-family: var(--font-display);
-    font-size: var(--size-h3);
-    font-weight: 700;
-    color: var(--black);
-    line-height: 1.25;
-}
-
-.cv-entry__org {
-    display: inline-block;
+    display: inline;
     font-family: var(--font-serif);
     font-size: 0.95rem;
     font-style: italic;
     color: var(--mid);
-    margin-top: 0.05rem;
+    margin-left: 0.6rem;
 }
 
-.cv-entry__org::before {
-    content: '— ';
-    font-style: normal;
-    color: var(--rule);
-    margin-left: 0.3rem;
-}
-
-.cv-entry__location {
-    display: inline-block;
-    font-family: var(--font-mono);
-    font-size: var(--size-xs);
+/* Contact bar — single horizontal line, items separated by bull */
+.cv-header__contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.1rem;
+    font-size: var(--sz-sm);
     color: var(--mid);
-    margin-left: 0.5rem;
+}
+
+.contact-item {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.25rem;
+}
+
+.contact-item + .contact-item::before {
+    content: '·';
+    margin: 0 0.3rem;
+    color: var(--rule);
+}
+
+.contact-icon {
+    font-size: 0.75em;
+    color: var(--light);
+}
+
+/* ── SECTION WRAPPER ─────────────────────────────────────────── */
+.cv-section {
+    margin-bottom: var(--gap-section);
+}
+
+/* Section title: uppercase, small, tracked — like \roottitle */
+.cv-section__title {
+    font-family: var(--font-display);
+    font-size: var(--sz-h2);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--black);
+    padding-bottom: 0.18rem;
+    margin-bottom: 0.32rem;
+    border-bottom: 1px solid var(--black);
+}
+
+.cv-section__body { }
+
+/* ── SUMMARY — two column like \begin{multicols}{2} ─────────── */
+.cv-summary .two-col {
+    column-count: 2;
+    column-gap: 1.4rem;
+    column-rule: 1px solid var(--rule-light);
+    font-size: 0.93rem;
+    line-height: 1.42;
+    color: var(--ink);
+}
+
+.cv-summary .two-col p { margin-bottom: 0.3em; }
+
+.cv-summary .two-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0.2em 0 0.3em 0;
+}
+
+.cv-summary .two-col ul li {
+    padding-left: 0.9rem;
+    position: relative;
+    margin-bottom: 0.15em;
+}
+
+.cv-summary .two-col ul li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--mid);
+}
+
+/* ── ORG BLOCK (groups jobs under same employer) ─────────────── */
+.cv-org-block {
+    margin-bottom: var(--gap-entry);
+}
+
+.cv-org-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.15rem;
+    padding-bottom: 0.1rem;
+    border-bottom: 1px solid var(--rule-light);
+}
+
+.cv-org-name {
+    font-family: var(--font-display);
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--black);
+}
+
+.cv-org-location {
+    font-family: var(--font-mono);
+    font-size: var(--sz-xs);
+    color: var(--light);
+    font-style: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* ── ENTRY (job / role / degree) ─────────────────────────────── */
+.cv-entry {
+    margin-bottom: var(--gap-entry);
+    padding-left: 0.6rem;
+}
+
+.cv-entry:last-child { margin-bottom: 0; }
+
+.cv-entry__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.08rem;
+}
+
+.cv-entry__meta { flex: 1; }
+
+.cv-entry__title {
+    font-family: var(--font-display);
+    font-size: var(--sz-h3);
+    font-weight: 700;
+    color: var(--black);
+    display: inline;
+}
+
+.cv-entry__org {
+    font-family: var(--font-serif);
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--mid);
+    display: block;
+    margin-top: 0.02rem;
 }
 
 .cv-entry__date {
     font-family: var(--font-mono);
-    font-size: var(--size-xs);
-    color: var(--mid);
+    font-size: var(--sz-xs);
+    color: var(--light);
     white-space: nowrap;
     flex-shrink: 0;
-    margin-top: 0.15rem;
     letter-spacing: 0.02em;
+    padding-top: 0.1rem;
 }
 
 .cv-entry__summary {
-    font-size: 0.93rem;
+    font-size: 0.88rem;
     color: var(--mid);
     font-style: italic;
-    margin-bottom: 0.4rem;
-    line-height: 1.45;
+    margin-bottom: 0.2rem;
+    line-height: 1.35;
 }
 
 .cv-entry__highlights {
-    list-style: none;
-    margin: 0;
+    margin: 0.1rem 0 0 0;
     padding: 0;
 }
 
 .cv-entry__highlights li {
     position: relative;
-    padding-left: 1.1rem;
-    margin-bottom: 0.22rem;
-    font-size: 0.96rem;
-    line-height: 1.5;
+    padding-left: 0.85rem;
+    margin-bottom: 0.06rem;
+    font-size: 0.9rem;
+    line-height: 1.36;
     color: var(--ink);
 }
 
 .cv-entry__highlights li::before {
     content: '›';
     position: absolute;
-    left: 0;
-    top: 0;
-    color: var(--mid);
-    font-weight: 400;
+    left: 0.1rem;
+    color: var(--light);
 }
 
-.cv-entry__highlights--compact li {
-    margin-bottom: 0.08rem;
+.cv-entry__highlights--compact li { margin-bottom: 0.03rem; }
+
+/* ── PUBLICATIONS / RESEARCH ─────────────────────────────────── */
+.cv-pub-year {
+    font-family: var(--font-mono);
+    font-size: var(--sz-xs);
+    color: var(--light);
+    margin-right: 0.4rem;
 }
 
-/* ── SKILLS ──────────────────────────────────────────────────── */
-.skills-list {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-    gap: 0.3rem 1.5rem;
-    margin: 0;
-    padding: 0;
-}
-
-.skills-list--continued {
-    margin-top: 0.3rem;
-}
-
-.skills-list__item {
-    display: flex;
-    align-items: baseline;
-    gap: 0.4rem;
-    font-size: 0.93rem;
-    line-height: 1.4;
-    padding: 0.1rem 0;
-    border-bottom: 1px dotted var(--rule-light);
-}
-
-.skill-name {
+.cv-pub-venue {
     font-family: var(--font-display);
-    font-size: 0.87rem;
+    font-size: 0.82rem;
     font-weight: 700;
-    color: var(--black);
-    white-space: nowrap;
-}
-
-.skill-keywords {
-    font-family: var(--font-serif);
-    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
     color: var(--mid);
-    font-style: italic;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    margin-right: 0.3rem;
 }
 
-/* ── PROSE LISTS (Projects, Awards) ──────────────────────────── */
-.cv-prose-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
-}
+/* ── PROSE LIST (awards, projects) ──────────────────────────── */
+.cv-prose-list { display: flex; flex-direction: column; gap: 0.18rem; }
 
 .cv-prose-list li {
-    font-size: 0.95rem;
-    line-height: 1.5;
-    padding-left: 1.1rem;
     position: relative;
+    padding-left: 0.85rem;
+    font-size: 0.9rem;
+    line-height: 1.38;
     color: var(--ink);
 }
 
 .cv-prose-list li::before {
     content: '·';
     position: absolute;
-    left: 0.2rem;
+    left: 0.15rem;
     color: var(--mid);
     font-size: 1.1em;
+    line-height: 1;
+    top: 0.1em;
 }
 
-.project-name {
+.project-name { font-family: var(--font-display); font-weight: 700; font-style: normal; }
+.project-url  { font-size: 0.78em; color: var(--light); margin: 0 0.25rem; }
+
+/* ── SKILLS ──────────────────────────────────────────────────── */
+
+/* Category block — like \subsection* with dashed underline */
+.skills-category {
+    margin-bottom: 0.5rem;
+}
+
+.skills-category__title {
     font-family: var(--font-display);
+    font-size: 0.82rem;
     font-weight: 700;
-    font-style: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
     color: var(--black);
+    padding-bottom: 0.1rem;
+    margin-bottom: 0.28rem;
+    border-bottom: 1px dashed var(--rule);
 }
 
-.project-url {
-    margin-left: 0.3rem;
+/* Two-column layout inside each category — like \begin{multicols}{2} */
+.skills-two-col {
+    column-count: 2;
+    column-gap: 1.2rem;
+    column-rule: 1px solid var(--rule-light);
 }
 
-.project-url code {
-    font-size: 0.78em;
-    color: var(--mid);
+/* Named sub-group (e.g. "Programming languages:") */
+.skills-group {
+    break-inside: avoid;
+    margin-bottom: 0.28rem;
 }
 
-/* ── ASIDE / DATE BADGE ──────────────────────────────────────── */
-.cv-aside {
-    font-family: var(--font-mono);
-    font-size: var(--size-xs);
-    color: var(--mid);
-    margin-left: 0.5rem;
+.skills-group__label {
+    font-family: var(--font-display);
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 0.06rem;
 }
 
-.cv-aside--date {
-    white-space: nowrap;
+/* Inline bullet list under a sub-group */
+.skills-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.06rem 0.6rem;
+    padding: 0;
+    margin: 0;
 }
 
-/* ── RESPONSIVE (narrow screens / mobile preview) ────────────── */
-@media (max-width: 600px) {
-    :root {
-        --margin-x: 5vw;
-        --margin-y: 6vw;
-    }
-
-    .cv-header {
-        grid-template-columns: 1fr;
-    }
-
-    .cv-header__contact {
-        align-items: flex-start;
-    }
-
-    .contact-label {
-        text-align: left;
-        min-width: 3.5rem;
-    }
-
-    .skills-list {
-        grid-template-columns: 1fr;
-    }
-
-    .cv-entry__header {
-        flex-direction: column;
-        gap: 0.2rem;
-    }
+.skills-inline li {
+    font-size: 0.87rem;
+    color: var(--ink);
+    line-height: 1.35;
+    padding-left: 0.65rem;
+    position: relative;
 }
-                                                                                                    <!-- ── HEADER ──────────
-                                                                                                    <!-- ── HEADER ──────────
+
+.skills-inline li::before {
+    content: '·';
+    position: absolute;
+    left: 0.1rem;
+    color: var(--light);
+}
+
+/* Single skill entry (no sub-group) */
+.skills-entry {
+    break-inside: avoid;
+    margin-bottom: 0.18rem;
+}
+
+.skill-name {
+    font-family: var(--font-display);
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--black);
+    display: block;
+    margin-bottom: 0.03rem;
+}
+
+.skill-kw-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.06rem 0.5rem;
+    padding: 0;
+    margin: 0;
+}
+
+.skill-kw-list li {
+    font-size: 0.86rem;
+    color: var(--ink);
+    line-height: 1.32;
+    padding-left: 0.65rem;
+    position: relative;
+}
+
+.skill-kw-list li::before {
+    content: '·';
+    position: absolute;
+    left: 0.1rem;
+    color: var(--light);
+}
+
+/* ── ASIDE / DATES ───────────────────────────────────────────── */
+.cv-aside { font-family: var(--font-mono); font-size: var(--sz-xs); color: var(--light); margin-left: 0.4rem; }
+.cv-aside--date { white-space: nowrap; }
+
+/* ── RESPONSIVE ──────────────────────────────────────────────── */
+@media (max-width: 580px) {
+    :root { --margin-x: 4vw; --margin-y: 5vw; }
+    .cv-header { }
+    .cv-summary .two-col,
+    .skills-two-col { column-count: 1; }
+    .cv-entry__header { flex-direction: column; gap: 0.05rem; }
+    .cv-org-header { flex-direction: column; }
+}

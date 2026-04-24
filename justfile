@@ -1,14 +1,14 @@
-filename := "resume.yaml"
+filename := "resume.json"
 
 build:
 	zola build
 
 pdf: build
 	weasyprint public/resume/index.html \
-		Resume-$(cat resume.yaml | yq -r '.basics.name | split(" ") | join("-")').pdf
+		Resume-$(cat resume.json | yq -r '.basics.name | split(" ") | join("-")').pdf
 
 render: build pdf
-	xdg-open Resume-$(cat resume.yaml | yq -r '.basics.name | split(" ") | join("-")').pdf &disown
+	xdg-open Resume-$(cat resume.json | yq -r '.basics.name | split(" ") | join("-")').pdf &disown
 
 watch:
 	#!/usr/bin/env sh

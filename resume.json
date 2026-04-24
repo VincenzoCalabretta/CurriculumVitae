@@ -1,0 +1,230 @@
+{
+  "basics": {
+    "name": "Vincenzo Calabretta",
+    "label": "Master's student in aerospace engineering — space avionics, flight software, embedded systems",
+    "email": "vincenzo.cal.main@gmail.com",
+    "phone": "+39 340 750 6336",
+    "profiles": [
+      { "network": "GitLab",   "url": "gitlab.com/VincenzoCalabretta" },
+      { "network": "LinkedIn", "url": "linkedin.com/in/vincenzo-calabretta" },
+      { "network": "UniMail", "username": "vincenzo.calabretta@studenti.polito.it" }
+    ],
+    "summary": "I am currently working on my Master's thesis in collaboration with TU-Delft, designing and developing the imaging payload for the **Delfi-Twin** mission. The activity involves:\n\n- Design, development and testing of readout electronics of the imaging sensor and the payload data handling system.\n- Development of bare-metal peripheral drivers (OctoSPI NAND, USART, I2C and others).\n- Integration of the firmware components with **RTEMS** RTOS.\n- Development of a RTEMS board support package for the custom board and MCU STM32L4R9.\n- Development and evaluation of computational models for spacecraft position and attitude dynamics, to analyze payload performance.\n\nIn the last two years I worked on several projects related to space avionics: I developed the avionics software for a 12U CubeSat test platform for the **ESA-PROP3** project. I worked as AIV&T manager and software engineer for the flight mission **SPEI SATELLES**, launched in June 2023 and currently operative. In that scope I developed and managed the AIV&T plan, contributed to the definition of software architecture and the integration of the on-board software with the OBC supplier (Tyvak International), and integrated the spacecraft with the SpaceX Falcon 9 (Transporter 7) at Vandenberg Air Force Base, CA.\n\nMy education in aerospace engineering combined with advanced knowledge of embedded systems lets me approach avionics software development with a deep understanding of the application context and a 360-degree view. I am seeking a position that provides opportunities for learning and growth."
+  },
+
+  "work": [
+    {
+      "name": "Polytechnic University of Turin / DIMEAS",
+      "location": "Turin, Italy",
+      "position": "Research Fellowship",
+      "startDate": "2023-07-01",
+      "endDate": "2023-11-30",
+      "highlights": [
+        "Research scholarship: *Development of a test platform for CubeSats* — Polytechnic University of Turin."
+      ]
+    },
+    {
+      "name": "Polytechnic University of Turin / DIMEAS",
+      "location": "Turin, Italy",
+      "position": "Research Fellowship",
+      "startDate": "2022-10-01",
+      "endDate": "2023-07-31",
+      "highlights": [
+        "Research scholarship: *Development of a test platform for CubeSats* — Polytechnic University of Turin."
+      ]
+    },
+    {
+      "name": "Polytechnic University of Turin / DIMEAS",
+      "location": "Turin, Italy",
+      "position": "AIV&T Manager",
+      "startDate": "2023-01-01",
+      "highlights": [
+        "AIV&T Manager for the **SPEI-SATELLES** 3U CubeSat mission — flight mission sponsored by the Italian Space Agency, in orbit and operative since 12/06/2023.",
+        "Designed, supervised and contributed to the execution of the spacecraft AIV&T campaign: functional, performance and environmental tests.",
+        "Contributed to the definition of systems architecture and on-board software requirements.",
+        "Executed the final integration at SpaceX facility, Vandenberg Space Force Base — campaign completed in 3 months, delivering a fully operative spacecraft."
+      ]
+    },
+    {
+      "name": "Polytechnic University of Turin / DIMEAS",
+      "location": "Turin, Italy",
+      "position": "Embedded Software Engineer",
+      "startDate": "2022-09-01",
+      "endDate": "2023-01-31",
+      "highlights": [
+        "Procurement contract ESA-Prop3+ for ESA–Electric Propulsion Laboratory, in collaboration with T4i – Technology for Propulsion and Innovation.",
+        "Integrated improved RF and magnetic field sensors; simplified software interfaces and reduced technical debt in the C&DH subsystem; implemented a TIG telemetry management stack."
+      ]
+    },
+    {
+      "name": "Polytechnic University of Turin / DIMEAS",
+      "location": "Turin, Italy",
+      "position": "Avionics Systems Engineer",
+      "startDate": "2021-09-01",
+      "endDate": "2022-03-31",
+      "highlights": [
+        "Procurement contract ESA-Prop3+ for ESA–Electric Propulsion Laboratory, in collaboration with T4i – Technology for Propulsion and Innovation.",
+        "ESA-Prop3: 12U CubeSat test platform to evaluate mutual effects and interface requirements of electric propulsion systems on spacecraft avionics.",
+        "Joined at end of Phase C; contributed to on-board software, AIV&T campaign, integration with Regulus-ePS, and propulsion test campaign at ESA-EPL, Noordwijk."
+      ]
+    },
+    {
+      "name": "Polytechnic University of Turin / CubeSat Team",
+      "location": "Turin, Italy",
+      "position": "R&D Group Lead",
+      "startDate": "2022-02-01",
+      "endDate": "2022-10-31",
+      "highlights": [
+        "Led and coordinated a group of international students developing technologies for earth observation imaging sensors.",
+        "Resulted in a Super Resolution reconstruction algorithm targeting reduction of payload data volume.",
+        "Research included benchmarking and evaluation of Deep Learning models for on-board image processing."
+      ]
+    }
+  ],
+
+  "projects": [
+    {
+      "name": "International & National Lab Visits",
+      "description": "**T4i Lab**, Padua — integration test of the REGULUS electric propulsion system. **ESTEC-EPL**, Noordwijk — verification test campaign of ESA-PROP3, including test fire of the integrated REGULUS thruster. **D-Orbit cleanroom**, Como — integration of SPEI-SATELLES with the ION CubeSat Carrier. **Tyvak International**, Turin — thermal environmental test campaign and CommSys calibration of SPEI-SATELLES. **SpaceX cleanroom**, Vandenberg AFB — integration of SPEI-SATELLES with Falcon 9 launch vehicle."
+    }
+  ],
+
+  "publications": [
+    {
+      "name": "From design to delivery in three months: the fast development of a 3U CubeSat",
+      "publisher": "74th International Astronautical Congress",
+      "releaseDate": "2023-01-01",
+      "url": "https://iafastro.directory/iac/paper/id/79829/summary/"
+    },
+    {
+      "name": "In-orbit thermal characterization of a 3U CubeSat and validation of an in-house developed tool for thermal analysis",
+      "publisher": "74th International Astronautical Congress",
+      "releaseDate": "2023-01-01",
+      "url": "https://iafastro.directory/iac/paper/id/79816/summary/"
+    },
+    {
+      "name": "Environmental test campaign of a 12U CubeSat Test Platform equipped with an Ambipolar Plasma Thruster",
+      "publisher": "73rd International Astronautical Congress (Speaker)",
+      "releaseDate": "2022-01-01",
+      "url": "https://iafastro.directory/iac/paper/id/71496/summary/"
+    },
+    {
+      "name": "3U CubeSat mission to assess vegetation hydration status and hydrogeological instability risk",
+      "publisher": "73rd International Astronautical Congress",
+      "releaseDate": "2022-01-01",
+      "url": "https://iafastro.directory/iac/paper/id/72036/summary/"
+    }
+  ],
+
+  "education": [
+    {
+      "institution": "Polytechnic University of Turin",
+      "location": "Turin, Italy",
+      "area": "Aerospace Engineering — Space Track",
+      "studyType": "Master's Degree",
+      "startDate": "2021-01-01",
+      "summary": "Thesis: *Development and Verification of an Imaging System for PocketQube Satellites*"
+    },
+    {
+      "institution": "Polytechnic University of Turin",
+      "location": "Turin, Italy",
+      "area": "Aerospace Engineering",
+      "studyType": "Bachelor's Degree",
+      "startDate": "2017-01-01",
+      "endDate": "2021-01-01",
+      "summary": "Thesis: *In-situ space debris detection using a CubeSat based LiDAR*"
+    }
+  ],
+
+  "skills": [
+    { "name": "Embedded Systems Engineering", "level": "category" },
+
+    { "name": "Programming Languages", "level": "group", "keywords": [
+        "C — 7+ years", "MATLAB / Simulink — 7+ years", "Shell — 7+ years",
+        "C++ — 2+ years", "Julia — 2+ years", "Python — basic", "Zig — basic"
+    ]},
+
+    { "name": "Operating Systems", "level": "group", "keywords": [
+        "Linux: drivers development, kernel patching & debugging, flight avionics deployment, personal cloud deployment, device tree, U-boot",
+        "RTEMS: Classic & POSIX API, build & debug tools, BSP for STM32L4R9, low-level RTOS init"
+    ]},
+
+    { "name": "Hardware Targets", "level": "group", "keywords": [
+        "ARM920T", "ARM926EJ-S", "ARM Cortex-M4", "RISC-V Kendryte K210", "RISC-V Xuantie C910"
+    ]},
+
+    { "name": "Low-Level Knowledge", "level": "group", "keywords": [
+        "ELF executable format (specs, binary structures, memory layout)",
+        "GNU linker & linker scripts"
+    ]},
+
+    { "name": "Development Tools", "level": "group", "keywords": [
+        "Git", "GDB", "GNU Make / CMake / Waf", "Buildroot", "Valgrind",
+        "Radare2 / Ghidra", "Neovim / Tmux", "Docker", "Doxygen",
+        "grep, sed, find, ssh, ..."
+    ]},
+
+    { "name": "Communication Interfaces", "level": "group", "keywords": [
+        "I2C", "SPI (single/dual/quad/octo)", "USART (RS232 / RS422 / RS485)", "CAN"
+    ]},
+
+    { "name": "Virtualization", "level": "group", "keywords": [
+        "QEMU", "Renode", "KVM", "Proxmox"
+    ]},
+
+    { "name": "Software Libraries", "level": "group", "keywords": [
+        "OpenCV", "VTK", "ODEINT", "Boost / Eigen", "LibJpeg"
+    ]},
+
+    { "name": "Telemetry Stack", "level": "group", "keywords": [
+        "InfluxDB", "Telegraf", "Grafana"
+    ]},
+
+    { "name": "Space Systems", "level": "category" },
+
+    { "name": "ESA Methodology", "level": "group", "keywords": [
+        "ECSS standards: systems, software & project engineering",
+        "Direct experience with ESA reviews and procurement processes"
+    ]},
+
+    { "name": "Systems Engineering & Mission Analysis", "level": "group", "keywords": [
+        "Complex mission scenario analysis (Julia, MATLAB/Simulink)",
+        "CubeSat-class and PocketQube spacecraft design",
+        "Full product lifecycle (Phase 0/A to E)",
+        "Space debris risk analysis — MASTER, DRAMA",
+        "Document-based and model-based SE practices"
+    ]},
+
+    { "name": "GNC & Orbital Mechanics", "level": "group", "keywords": [
+        "GNC algorithm design & implementation in C/C++",
+        "Orbital and attitude dynamics simulation",
+        "Close operations and formation flying control"
+    ]},
+
+    { "name": "Remote Sensing Payloads", "level": "group", "keywords": [
+        "Earth observation optical payload design",
+        "Payload performance simulation and trade-off analysis",
+        "On-board data handling for high-volume sensor payloads"
+    ]},
+
+    { "name": "AIV&T", "level": "category" },
+
+    { "name": "Verification & Test", "level": "group", "keywords": [
+        "Verification plan and test campaign design",
+        "Test bench design", "Cleanroom procedures",
+        "Oscilloscope", "Network analyzer", "Logic analyzer",
+        "JTAG / SWD debug tools", "Software tracing tools"
+    ]},
+
+    { "name": "CAD & Simulation Tools", "level": "group", "keywords": [
+        "EAGLE / KiCAD (PCB design)",
+        "SolidWorks / Fusion360 (mechanical design)",
+        "MSC Patran / Nastran (mechanical analysis)",
+        "MSC Adams (multibody)", "CoppeliaSim (robotics)", "Pepper SDK (humanoid robot)"
+    ]},
+
+    { "name": "Languages", "level": "group", "keywords": [
+        "Italian — native", "English — fluent", "French — beginner"
+    ]}
+  ]
+}

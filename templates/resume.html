@@ -155,36 +155,18 @@
     <section class="cv-section">
         <h2 class="cv-section__title">Skills</h2>
         <div class="cv-section__body">
-        {% set in_category = false %}
-        {% for skill in resume.skills %}
-            {% set level = skill | get(key="level", default="item") %}
-            {% if level == "category" %}
-                {% if in_category %}</div></div>{% endif %}
-                <div class="skills-category">
-                <div class="skills-category__title">{{ skill.name }}</div>
-                <div class="skills-two-col">
-                {% set in_category = true %}
-            {% elif level == "group" %}
-                <div class="skills-group">
-                <div class="skills-group__label">{{ skill.name }}</div>
-                {% if skill.keywords %}
-                <ul class="skills-inline">
-                    {% for kw in skill.keywords %}<li>{{ kw }}</li>{% endfor %}
-                </ul>
-                {% endif %}
-                </div>
-            {% else %}
+            <div class="skills-two-col">
+                {% for skill in resume.skills %}
                 <div class="skills-entry">
-                <span class="skill-name">{{ skill.name }}</span>
-                {% if skill.keywords %}
-                <ul class="skill-kw-list">
-                    {% for kw in skill.keywords %}<li>{{ kw }}</li>{% endfor %}
-                </ul>
-                {% endif %}
+                    <span class="skill-name">{{ skill.name }}:</span>
+                    {% if skill.keywords %}
+                    <span class="skill-kw-list">
+                        {{ skill.keywords | join(sep=", ") }}
+                    </span>
+                    {% endif %}
                 </div>
-            {% endif %}
-        {% endfor %}
-        {% if in_category %}</div></div>{% endif %}
+                {% endfor %}
+            </div>
         </div>
     </section>
     {% endif %}

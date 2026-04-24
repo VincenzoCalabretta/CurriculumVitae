@@ -57,24 +57,12 @@
         <h2 class="cv-section__title">Work Experience</h2>
         <div class="cv-section__body">
             {% for work in resume.work %}
-            {% if loop.first %}
-            <div class="cv-org-header">
-                <span class="cv-org-name">{{ work.name }}</span>
-                {% if work.location %}<span class="cv-org-location">{{ work.location }}</span>{% endif %}
-            </div>
-            {% else %}
-            {% set prev_index = loop.index0 - 1 %}
-            {% set prev = resume.work[prev_index] %}
-            {% if prev.name != work.name %}
-            <div class="cv-org-header cv-org-header--subsequent">
-                <span class="cv-org-name">{{ work.name }}</span>
-                {% if work.location %}<span class="cv-org-location">{{ work.location }}</span>{% endif %}
-            </div>
-            {% endif %}
-            {% endif %}
             <div class="cv-entry">
                 <div class="cv-entry__header">
-                    <h3 class="cv-entry__title">{{ work.position }}</h3>
+                    <div class="cv-entry__meta">
+                        <h3 class="cv-entry__title">{{ work.position }}</h3>
+                        <span class="cv-entry__org">{{ work.name }}{% if work.location %} · {{ work.location }}{% endif %}</span>
+                    </div>
                     <time class="cv-entry__date">
                         {{ work.startDate | date(format="%b %Y") }}–{% if work.endDate %}{{ work.endDate | date(format="%b %Y") }}{% else %}present{% endif %}
                     </time>

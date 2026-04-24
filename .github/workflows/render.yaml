@@ -2,7 +2,7 @@ name: "Render Resume"
 on:
   push:
     branches:
-      - main
+      - master
 jobs:
   render:
     runs-on: docker

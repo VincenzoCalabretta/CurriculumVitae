@@ -1,0 +1,216 @@
+{% set resume = load_data(path=page.extra.resume_data) %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ resume.basics.name }} — CV</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="../resume.css" />
+</head>
+<body>
+    <main>
+
+        <!-- ── HEADER ─────────────────────────────────────────── -->
+        <header class="cv-header">
+            <div class="cv-header__name">
+                <h1>{{ resume.basics.name }}</h1>
+                {% if resume.basics.label %}
+                <p class="cv-header__label">{{ resume.basics.label }}</p>
+                {% endif %}
+            </div>
+            <div class="cv-header__contact">
+                {% if resume.basics.email %}
+                <span class="contact-item">
+                    <span class="contact-label">Email</span>
+                    <code>{{ resume.basics.email }}</code>
+                </span>
+                {% endif %}
+                {% if resume.basics.phone %}
+                <span class="contact-item">
+                    <span class="contact-label">Phone</span>
+                    <code>{{ resume.basics.phone }}</code>
+                </span>
+                {% endif %}
+                {% if resume.basics.url %}
+                <span class="contact-item">
+                    <span class="contact-label">Web</span>
+                    <code>{{ resume.basics.url }}</code>
+                </span>
+                {% endif %}
+                {% if resume.basics.location %}
+                <span class="contact-item">
+                    <span class="contact-label">Location</span>
+                    <code>{{ resume.basics.location.city }}{% if resume.basics.location.region %}, {{ resume.basics.location.region }}{% endif %}</code>
+                </span>
+                {% endif %}
+                {% if resume.basics.profiles %}
+                {% for network in resume.basics.profiles %}
+                <span class="contact-item">
+                    <span class="contact-label">{{ network.network }}</span>
+                    <code>{{ network.username }}</code>
+                </span>
+                {% endfor %}
+                {% endif %}
+            </div>
+        </header>
+
+        <!-- ── SUMMARY ────────────────────────────────────────── -->
+        {% if resume.basics.summary %}
+        <section class="cv-section cv-summary">
+            {{ resume.basics.summary | markdown | safe }}
+        </section>
+        {% endif %}
+
+        <!-- ── SKILLS ─────────────────────────────────────────── -->
+        {% if resume.skills %}
+        <section class="cv-section">
+            <h2 class="cv-section__title">Skills &amp; Competencies</h2>
+            <div class="cv-section__body">
+                <ul class="skills-list">
+                    {% for skill in resume.skills %}
+                    {% if skill.keywords and "break" in skill.keywords %}
+                    </ul>
+                    <ul class="skills-list skills-list--continued">
+                    {% else %}
+                    <li class="skills-list__item">
+                        <span class="skill-name">{{ skill.name }}</span>
+                        {% if skill.keywords %}
+                        <span class="skill-keywords">{{ skill.keywords | join(sep=" · ") }}</span>
+                        {% endif %}
+                    </li>
+                    {% endif %}
+                    {% endfor %}
+                </ul>
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- ── EXPERIENCE ─────────────────────────────────────── -->
+        {% if resume.work %}
+        <section class="cv-section">
+            <h2 class="cv-section__title">Experience</h2>
+            <div class="cv-section__body">
+                {% for work in resume.work %}
+                <div class="cv-entry">
+                    <div class="cv-entry__header">
+                        <div class="cv-entry__meta">
+                            <h3 class="cv-entry__title">{{ work.position }}</h3>
+                            <span class="cv-entry__org">{{ work.name }}</span>
+                            {% if work.location %}
+                            <span class="cv-entry__location">{{ work.location }}</span>
+                            {% endif %}
+                        </div>
+                        <time class="cv-entry__date">
+                            {{ work.startDate | date(format="%b %Y") }}–{% if work.endDate %}{{ work.endDate | date(format="%b %Y") }}{% else %}Present{% endif %}
+                        </time>
+                    </div>
+                    {% if work.summary %}
+                    <p class="cv-entry__summary">{{ work.summary }}</p>
+                    {% endif %}
+                    {% if work.highlights %}
+                    <ul class="cv-entry__highlights">
+                        {% for highlight in work.highlights %}
+                        <li>{{ highlight | markdown(inline=true) | safe }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- ── EDUCATION ──────────────────────────────────────── -->
+        {% if resume.education %}
+        <section class="cv-section">
+            <h2 class="cv-section__title">Education</h2>
+            <div class="cv-section__body">
+                {% for edu in resume.education %}
+                <div class="cv-entry">
+                    <div class="cv-entry__header">
+                        <div class="cv-entry__meta">
+                            <h3 class="cv-entry__title">{{ edu.studyType }}, {{ edu.area }}</h3>
+                            <span class="cv-entry__org">{{ edu.institution }}</span>
+                        </div>
+                        <time class="cv-entry__date">
+                            {{ edu.startDate | date(format="%Y") }}–{{ edu.endDate | date(format="%Y") }}
+                        </time>
+                    </div>
+                    {% if edu.score %}
+                    <p class="cv-entry__summary">GPA: {{ edu.score }}</p>
+                    {% endif %}
+                    {% if edu.courses %}
+                    <ul class="cv-entry__highlights cv-entry__highlights--compact">
+                        {% for course in edu.courses %}
+                        <li>{{ course }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- ── OPEN SOURCE / PROJECTS ─────────────────────────── -->
+        {% if resume.projects %}
+        <section class="cv-section">
+            <h2 class="cv-section__title">Open Source &amp; Projects</h2>
+            <div class="cv-section__body">
+                <ul class="cv-prose-list">
+                    {% for project in resume.projects %}
+                    <li>
+                        <em class="project-name">{{ project.name }}</em>
+                        {% if project.url %}<span class="project-url"><code>{{ project.url }}</code></span>{% endif %}
+                        — {{ project.description | markdown(inline=true) | safe }}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- ── SERVICE & HONORS ───────────────────────────────── -->
+        {% if resume.awards %}
+        <section class="cv-section">
+            <h2 class="cv-section__title">Service &amp; Honors</h2>
+            <div class="cv-section__body">
+                <ul class="cv-prose-list">
+                    {% for award in resume.awards %}
+                    <li>
+                        {{ award.title | markdown(inline=true) | safe }}
+                        {% if award.awarder %}<span class="cv-aside">{{ award.awarder }}</span>{% endif %}
+                        {% if award.date %}<time class="cv-aside cv-aside--date">{{ award.date | date(format="%Y") }}</time>{% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- ── PUBLICATIONS ───────────────────────────────────── -->
+        {% if resume.publications %}
+        <section class="cv-section">
+            <h2 class="cv-section__title">Publications</h2>
+            <div class="cv-section__body">
+                <ul class="cv-prose-list">
+                    {% for pub in resume.publications %}
+                    <li>
+                        {% if pub.url %}<a href="{{ pub.url }}">{% endif %}
+                        <em>{{ pub.name }}</em>
+                        {% if pub.url %}</a>{% endif %}
+                        {% if pub.publisher %}, {{ pub.publisher }}{% endif %}
+                        {% if pub.releaseDate %} <time class="cv-aside cv-aside--date">{{ pub.releaseDate | date(format="%Y") }}</time>{% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </section>
+        {% endif %}
+
+    </main>
+</body>
+</html>

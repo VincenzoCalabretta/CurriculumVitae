@@ -1,0 +1,433 @@
+/* ═══════════════════════════════════════════════════════════════
+   resume.css — Professional B&W CV Theme
+   Typefaces: EB Garamond (body), Libre Baskerville (headings),
+              JetBrains Mono (code/contact)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── TOKENS ──────────────────────────────────────────────────── */
+:root {
+    --black:       #0a0a0a;
+    --ink:         #1a1a1a;
+    --mid:         #4a4a4a;
+    --rule:        #c8c8c8;
+    --rule-light:  #e4e4e4;
+    --white:       #ffffff;
+    --paper:       #fafafa;
+
+    --font-serif:  'EB Garamond', 'Palatino Linotype', Georgia, serif;
+    --font-display:'Libre Baskerville', 'Times New Roman', serif;
+    --font-mono:   'JetBrains Mono', 'Courier New', monospace;
+
+    --size-base:   10.5pt;
+    --size-sm:     9pt;
+    --size-xs:     8pt;
+    --size-h1:     26pt;
+    --size-h2:     11pt;
+    --size-h3:     10.5pt;
+
+    --lead:        1.55;
+    --section-gap: 1.8rem;
+    --entry-gap:   1.1rem;
+
+    --page-w:      210mm;
+    --margin-x:    18mm;
+    --margin-y:    16mm;
+}
+
+/* ── RESET & BASE ────────────────────────────────────────────── */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: var(--size-base);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+body {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    line-height: var(--lead);
+    color: var(--ink);
+    background: var(--paper);
+}
+
+main {
+    max-width: var(--page-w);
+    margin: 0 auto;
+    padding: var(--margin-y) var(--margin-x);
+}
+
+/* ── PRINT ───────────────────────────────────────────────────── */
+@media print {
+    :root { --size-base: 9.5pt; }
+    html, body { background: white; }
+    main { padding: 14mm 16mm; max-width: none; }
+    .cv-section { page-break-inside: avoid; }
+    .cv-entry   { page-break-inside: avoid; }
+    a { color: inherit; text-decoration: none; }
+}
+
+/* ── TYPOGRAPHY PRIMITIVES ───────────────────────────────────── */
+h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--black);
+    line-height: 1.2;
+}
+
+p { margin: 0; }
+
+a {
+    color: var(--black);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+a:hover { text-decoration-thickness: 2px; }
+
+code, .cv-mono {
+    font-family: var(--font-mono);
+    font-size: 0.82em;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+}
+
+strong { font-weight: 600; }
+em     { font-style: italic; }
+
+/* ── HEADER ──────────────────────────────────────────────────── */
+.cv-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 1.5rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1.4rem;
+    border-bottom: 2px solid var(--black);
+}
+
+.cv-header h1 {
+    font-size: var(--size-h1);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+}
+
+.cv-header__label {
+    font-family: var(--font-serif);
+    font-size: 0.97rem;
+    font-style: italic;
+    color: var(--mid);
+    letter-spacing: 0.01em;
+}
+
+.cv-header__contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.18rem;
+}
+
+.contact-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+}
+
+.contact-label {
+    font-family: var(--font-display);
+    font-size: var(--size-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--mid);
+    min-width: 4.5rem;
+    text-align: right;
+}
+
+/* ── SUMMARY ─────────────────────────────────────────────────── */
+.cv-summary {
+    border-bottom: 1px solid var(--rule);
+}
+
+.cv-summary p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--ink);
+    max-width: 72ch;
+}
+
+/* ── SECTIONS ────────────────────────────────────────────────── */
+.cv-section {
+    margin-bottom: var(--section-gap);
+    padding-bottom: var(--section-gap);
+    border-bottom: 1px solid var(--rule-light);
+}
+
+.cv-section:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.cv-section__title {
+    font-family: var(--font-display);
+    font-size: var(--size-h2);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--black);
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.cv-section__title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    /* subtle extension — the border-bottom already draws the line */
+}
+
+.cv-section__body {
+    padding-left: 0;
+}
+
+/* ── CV ENTRIES (Experience, Education) ──────────────────────── */
+.cv-entry {
+    margin-bottom: var(--entry-gap);
+    padding-bottom: var(--entry-gap);
+    border-bottom: 1px dotted var(--rule-light);
+}
+
+.cv-entry:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.cv-entry__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 0.35rem;
+}
+
+.cv-entry__meta {
+    flex: 1;
+}
+
+.cv-entry__title {
+    font-family: var(--font-display);
+    font-size: var(--size-h3);
+    font-weight: 700;
+    color: var(--black);
+    line-height: 1.25;
+}
+
+.cv-entry__org {
+    display: inline-block;
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    font-style: italic;
+    color: var(--mid);
+    margin-top: 0.05rem;
+}
+
+.cv-entry__org::before {
+    content: '— ';
+    font-style: normal;
+    color: var(--rule);
+    margin-left: 0.3rem;
+}
+
+.cv-entry__location {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: var(--size-xs);
+    color: var(--mid);
+    margin-left: 0.5rem;
+}
+
+.cv-entry__date {
+    font-family: var(--font-mono);
+    font-size: var(--size-xs);
+    color: var(--mid);
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+    letter-spacing: 0.02em;
+}
+
+.cv-entry__summary {
+    font-size: 0.93rem;
+    color: var(--mid);
+    font-style: italic;
+    margin-bottom: 0.4rem;
+    line-height: 1.45;
+}
+
+.cv-entry__highlights {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.cv-entry__highlights li {
+    position: relative;
+    padding-left: 1.1rem;
+    margin-bottom: 0.22rem;
+    font-size: 0.96rem;
+    line-height: 1.5;
+    color: var(--ink);
+}
+
+.cv-entry__highlights li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--mid);
+    font-weight: 400;
+}
+
+.cv-entry__highlights--compact li {
+    margin-bottom: 0.08rem;
+}
+
+/* ── SKILLS ──────────────────────────────────────────────────── */
+.skills-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 0.3rem 1.5rem;
+    margin: 0;
+    padding: 0;
+}
+
+.skills-list--continued {
+    margin-top: 0.3rem;
+}
+
+.skills-list__item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    font-size: 0.93rem;
+    line-height: 1.4;
+    padding: 0.1rem 0;
+    border-bottom: 1px dotted var(--rule-light);
+}
+
+.skill-name {
+    font-family: var(--font-display);
+    font-size: 0.87rem;
+    font-weight: 700;
+    color: var(--black);
+    white-space: nowrap;
+}
+
+.skill-keywords {
+    font-family: var(--font-serif);
+    font-size: 0.85rem;
+    color: var(--mid);
+    font-style: italic;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ── PROSE LISTS (Projects, Awards) ──────────────────────────── */
+.cv-prose-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.cv-prose-list li {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    padding-left: 1.1rem;
+    position: relative;
+    color: var(--ink);
+}
+
+.cv-prose-list li::before {
+    content: '·';
+    position: absolute;
+    left: 0.2rem;
+    color: var(--mid);
+    font-size: 1.1em;
+}
+
+.project-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-style: normal;
+    color: var(--black);
+}
+
+.project-url {
+    margin-left: 0.3rem;
+}
+
+.project-url code {
+    font-size: 0.78em;
+    color: var(--mid);
+}
+
+/* ── ASIDE / DATE BADGE ──────────────────────────────────────── */
+.cv-aside {
+    font-family: var(--font-mono);
+    font-size: var(--size-xs);
+    color: var(--mid);
+    margin-left: 0.5rem;
+}
+
+.cv-aside--date {
+    white-space: nowrap;
+}
+
+/* ── RESPONSIVE (narrow screens / mobile preview) ────────────── */
+@media (max-width: 600px) {
+    :root {
+        --margin-x: 5vw;
+        --margin-y: 6vw;
+    }
+
+    .cv-header {
+        grid-template-columns: 1fr;
+    }
+
+    .cv-header__contact {
+        align-items: flex-start;
+    }
+
+    .contact-label {
+        text-align: left;
+        min-width: 3.5rem;
+    }
+
+    .skills-list {
+        grid-template-columns: 1fr;
+    }
+
+    .cv-entry__header {
+        flex-direction: column;
+        gap: 0.2rem;
+    }
+}
+                                                                                                    <!-- ── HEADER ──────────
+                                                                                                    <!-- ── HEADER ──────────

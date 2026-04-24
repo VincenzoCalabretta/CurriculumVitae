@@ -59,6 +59,8 @@ main {
     max-width: var(--page-w);
     margin: 0 auto;
     padding: var(--margin-y) var(--margin-x);
+    position: relative;
+    z-index: 1;
 }
 
 /* ── PRINT ───────────────────────────────────────────────────── */
@@ -107,31 +109,36 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
     margin-top: 0.2rem;
 }
 
-/* Contact bar — single horizontal line, items separated by bull */
+/* Contact list — vertical bulleted list */
 .cv-header__contact {
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0 0.1rem;
-    font-size: var(--sz-sm);
+    flex-direction: column; /* Stack items vertically */
+    gap: 0.15rem;           /* Spacing between each contact line */
+    margin-top: 0.5rem;     /* Space between the subtitle and the list */
+    padding-left: 1.2rem;   /* Indent to make room for bullets */
+    list-style-type: disc;  /* Show standard round bullets */
+    font-size: 0.9rem;
     color: var(--mid);
 }
 
 .contact-item {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.25rem;
-}
-
-.contact-item + .contact-item::before {
-    content: '·';
-    margin: 0 0.3rem;
-    color: var(--rule);
+    display: list-item;
+    line-height: 1.4;
 }
 
 .contact-icon {
-    font-size: 0.75em;
-    color: var(--light);
+    width: 14px;            /* Control icon size */
+    height: 14px;
+    margin-right: 0.4rem;   /* Space between icon and text */
+    color: var(--black);    /* Icon color (SVGs use currentColor) */
+    vertical-align: -0.15em; /* Nudges the icon down slightly to align with the text baseline */
+    flex-shrink: 0;         /* Prevents the icon from getting squished if text is long */
+}
+
+/* Remove the old '·' separators from the previous design */
+.contact-item + .contact-item::before {
+    content: none;
+    display: none;
 }
 
 /* ── SECTION WRAPPER ─────────────────────────────────────────── */
@@ -440,4 +447,30 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
     .skills-two-col { column-count: 1; }
     .cv-entry__header { flex-direction: column; gap: 0.05rem; }
     .cv-org-header { flex-direction: column; }
+}
+/* ── GROUND TRACK BACKGROUND ─────────────────────────────────── */
+.cv-ground-track {
+    position: absolute;
+    /* Align to the top right, matching your page margins */
+    top: var(--margin-y);
+    right: var(--margin-x);
+    
+    /* Control the size (adjust width to make it bigger/smaller) */
+    width: 350px; 
+    height: auto;
+    
+    /* Push it to the background and make it subtle */
+    z-index: -1;
+    opacity: 0.12; /* Increase this number if it's too faint */
+    
+    /* Ensure it doesn't block text selection/clicks */
+    pointer-events: none; 
+}
+
+/* Ensure it prints properly */
+@media print {
+    .cv-ground-track {
+        /* Some browsers need this to print semi-transparent elements well */
+        opacity: 0.25; 
+    }
 }

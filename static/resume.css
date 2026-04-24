@@ -355,8 +355,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 /* Two-column layout inside each category — like \begin{multicols}{2} */
 .skills-two-col {
     column-count: 2;
-    column-gap: 1.2rem;
-    column-rule: 1px solid var(--rule-light);
+    column-gap: 2rem;
 }
 
 /* Named sub-group (e.g. "Programming languages:") */
@@ -400,24 +399,18 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 /* Single skill entry (no sub-group) */
 .skills-entry {
     break-inside: avoid;
-    margin-bottom: 0.18rem;
+    margin-bottom: 0.5rem;
+    font-size:z 0.9rem;
 }
 
 .skill-name {
     font-family: var(--font-display);
-    font-size: 0.84rem;
     font-weight: 700;
     color: var(--black);
-    display: block;
-    margin-bottom: 0.03rem;
 }
 
 .skill-kw-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.06rem 0.5rem;
-    padding: 0;
-    margin: 0;
+    color: var(--ink);
 }
 
 .skill-kw-list li {

@@ -118,34 +118,6 @@
     </section>
     {% endif %}
 
-    {% if resume.education %}
-    <section class="cv-section">
-        <h2 class="cv-section__title">Education</h2>
-        <div class="cv-section__body">
-            {% for edu in resume.education %}
-            <div class="cv-entry">
-                <div class="cv-entry__header">
-                    <div class="cv-entry__meta">
-                        <h3 class="cv-entry__title">{{ edu.studyType }}, {{ edu.area }}</h3>
-                        <span class="cv-entry__org">{{ edu.institution }}{% if edu.location %} · {{ edu.location }}{% endif %}</span>
-                    </div>
-                    <time class="cv-entry__date">
-                        {{ edu.startDate | date(format="%Y") }}–{% if edu.endDate %}{{ edu.endDate | date(format="%Y") }}{% else %}present{% endif %}
-                    </time>
-                </div>
-                {% if edu.score %}<p class="cv-entry__summary">GPA: {{ edu.score }}</p>{% endif %}
-                {% if edu.summary %}<p class="cv-entry__summary">{{ edu.summary }}</p>{% endif %}
-                {% if edu.courses %}
-                <ul class="cv-entry__highlights cv-entry__highlights--compact">
-                    {% for c in edu.courses %}<li>{{ c }}</li>{% endfor %}
-                </ul>
-                {% endif %}
-            </div>
-            {% endfor %}
-        </div>
-    </section>
-    {% endif %}
-
     {#
         Skills use a "level" field to drive layout:
           level = "category"  -> named category block with two-col layout inside
@@ -176,6 +148,34 @@
                 </div>
                 {% endfor %}
             </div>
+        </div>
+    </section>
+    {% endif %}
+
+    {% if resume.education %}
+    <section class="cv-section">
+        <h2 class="cv-section__title">Education</h2>
+        <div class="cv-section__body">
+            {% for edu in resume.education %}
+            <div class="cv-entry">
+                <div class="cv-entry__header">
+                    <div class="cv-entry__meta">
+                        <h3 class="cv-entry__title">{{ edu.studyType }}, {{ edu.area }}</h3>
+                        <span class="cv-entry__org">{{ edu.institution }}{% if edu.location %} · {{ edu.location }}{% endif %}</span>
+                    </div>
+                    <time class="cv-entry__date">
+                        {{ edu.startDate | date(format="%Y") }}–{% if edu.endDate %}{{ edu.endDate | date(format="%Y") }}{% else %}present{% endif %}
+                    </time>
+                </div>
+                {% if edu.score %}<p class="cv-entry__summary">GPA: {{ edu.score }}</p>{% endif %}
+                {% if edu.summary %}<p class="cv-entry__summary">{{ edu.summary }}</p>{% endif %}
+                {% if edu.courses %}
+                <ul class="cv-entry__highlights cv-entry__highlights--compact">
+                    {% for c in edu.courses %}<li>{{ c }}</li>{% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+            {% endfor %}
         </div>
     </section>
     {% endif %}

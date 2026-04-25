@@ -1,7 +1,7 @@
 {
   "basics": {
     "name": "Vincenzo Calabretta",
-    "label": "Flight Software, RTEMS, Space Avionics Systems.",
+    "label": "Flight Software, RTEMS, Space Avionics.",
     "email": "vincenzo.cal.main@gmail.com",
     "phone": "+39 340 750 6336",
     "profiles": [
@@ -17,13 +17,9 @@
       "position": "NYX Capsule Flight Software Engineer",
       "startDate": "2025-01-01",
       "highlights": [
-        "Developed flight software for the NYX visiting vehicle.",
-        "Driven the software design, requirements definition, implementation and",
-	"testing as the owner of the subsystems:",
-        "- TCS, Power, ECLSS subsystems",
-        "- Developed hight fidelity avionics simulator of the International Berthing and Docking Mechanism",
-        "- Developed a model based code-generation tool utilized to support implementation",
-	"and qualification of the on-board software."
+        "Developed flight software for the NYX visiting vehicle, specifically the TCS, Power, ECLSS functional chains.",
+        "Worked on the integration of the International Berthing and Docking Mechanism and developed a simulator for automated testing.",
+        "Developed a declarative model based code-generation tool to support implementation and qualification of the on-board software."
       ]
     },
     {
@@ -32,9 +28,10 @@
       "startDate": "2024-04-01",
       "endDate": "2025-01-01",
       "highlights": [
-        "Worked on RTEMS ECSS-Class B Qualification Data Packages for key european and international aerospace companies",
-        "Contributed to the RTEMS 6 public mainline release.",
-        "Implemented extensions of the SMP Kernel to support Asymmetryc Multiprocessing platforms"
+        "Developed RTEMS solutions for european and international aerospace companies",
+        "Contributed PRs to the RTEMS 6 public mainline release.",
+        "Developed and qualified RTEMS Board Support Packages to ECSS Class B specification.",
+        "Implemented extensions of the kernel to support Asymmetryc Multiprocessing configurations."
       ]
     },
     {
@@ -57,11 +54,11 @@
       "startDate": "2021-09-01",
       "endDate": "2023-03-31",
       "highlights": [
-        "Procurement contract ESA-Prop3+ commissioned by the ESA–Electric Propulsion Laboratory, in consortium with T4i – Technology for Propulsion and Innovation.",
-        "ESA-Prop3: 12U CubeSat test platform to evaluate mutual effects of electric propulsion systems on spacecraft avionics.",
-	"Designed platform avionics system architecture, developed on-board software, handled reviews with ESTEC Electric Propulsion laboratory,",
-	"Conducted the integration with Regulus-ePS and the commissioning test campaign at ESA-EPL, Noordwijk",
-	"Received research scholarship: *Development of a 12U CubeSat test platform* — Polytechnic University of Turin."
+        "Procurement contract ESA-uProp3 commissioned by the ESA–Electric Propulsion Laboratory, in consortium with T4i – Technology for Propulsion and Innovation.",
+        "ESA-Prop3 is a 12U CubeSat test platform to evaluate effects of electric propulsion systems on spacecraft avionics.",
+        "Designed platform avionics system architecture, developed on-board software, handled reviews with ESTEC Electric Propulsion laboratory,",
+        "Conducted the integration with [Regulus-ePS](https://www.t4innovation.com/regulus-electric-propulsion/) and the commissioning test campaign at ESA-EPL, Noordwijk",
+        "Received research scholarship: *Development of a 12U CubeSat test platform* — Polytechnic University of Turin."
       ]
     },
     {
@@ -111,33 +108,14 @@
     }
   ],
 
-  "education": [
-    {
-      "institution": "Polytechnic University of Turin",
-      "location": "Turin, Italy",
-      "area": "Aerospace Engineering — Space Track",
-      "studyType": "Master's Degree",
-      "startDate": "2021-01-01",
-      "endDate": "2023-04-01",
-      "summary": "Thesis: *Development and Verification of an Imaging System for PocketQube Satellites*"
-    },
-    {
-      "institution": "Polytechnic University of Turin",
-      "location": "Turin, Italy",
-      "area": "Aerospace Engineering",
-      "studyType": "Bachelor's Degree",
-      "startDate": "2017-01-01",
-      "endDate": "2021-01-01",
-      "summary": "Thesis: *In-situ space debris detection using a CubeSat based LiDAR*"
-    }
-  ],
 
   "skills": [
     { "name": "Embedded Systems Engineering", "level": "category" },
-
     { "name": "Programming Languages", "level": "group", "keywords": [
-        "C — 7+ years", "MATLAB / Simulink — 7+ years", "Shell — 7+ years",
-        "C++ — 2+ years", "Julia — 2+ years", "Python — basic", "Zig — basic"
+	"Expertise:",
+        "C, C++, Python, MATLAB/Simulink, Starlark",
+	"Familiarity:",
+	"Rust, Lua, UML."
     ]},
 
     { "name": "Operating Systems", "level": "group", "keywords": [
@@ -176,7 +154,18 @@
         "InfluxDB", "Telegraf", "Grafana"
     ]},
 
+    { "name": "Tools of the trade", "level": "group", "keywords": [
+        "Lauterbach, segger and OpenProbe debuggers", "Oscilloscopes",
+	"Logic and Network analyzers", "Soldering iron"
+    ]},
+
     { "name": "Space Systems", "level": "category" },
+
+    { "name": "ESA Methodology", "level": "group", "keywords": [
+        "TODO: Space Avionics System design",
+        "TODO: RDL",
+        "TODO: Distributed redundancy compputing"
+    ]},
 
     { "name": "ESA Methodology", "level": "group", "keywords": [
         "ECSS standards: systems, software & project engineering",
@@ -222,5 +211,26 @@
     { "name": "Languages", "level": "group", "keywords": [
         "Italian — native", "English — fluent", "French — beginner"
     ]}
+  ],
+
+  "education": [
+    {
+      "institution": "Polytechnic University of Turin",
+      "location": "Turin, Italy",
+      "area": "Aerospace Engineering — Space Track",
+      "studyType": "Master's Degree",
+      "startDate": "2021-01-01",
+      "endDate": "2023-04-01",
+      "summary": "Thesis: *Development and Verification of an Imaging System for PocketQube Satellites*"
+    },
+    {
+      "institution": "Polytechnic University of Turin",
+      "location": "Turin, Italy",
+      "area": "Aerospace Engineering",
+      "studyType": "Bachelor's Degree",
+      "startDate": "2017-01-01",
+      "endDate": "2021-01-01",
+      "summary": "Thesis: *In-situ space debris detection using a CubeSat based LiDAR*"
+    }
   ]
 }

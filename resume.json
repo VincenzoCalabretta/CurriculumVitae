@@ -6,78 +6,73 @@
     "phone": "+39 340 750 6336",
     "profiles": [
       { "network": "GitLab",   "url": "gitlab.com/VincenzoCalabretta" },
-      { "network": "LinkedIn", "url": "linkedin.com/in/vincenzo-calabretta" },
-      { "network": "UniMail", "username": "vincenzo.calabretta@studenti.polito.it" }
+      { "network": "LinkedIn", "url": "linkedin.com/in/vincenzo-calabretta" }
     ],
     "summary": "I am very good "
   },
 
   "work": [
     {
-      "name": "Polytechnic University of Turin / DIMEAS",
-      "location": "Turin, Italy",
-      "position": "Research Fellowship",
-      "startDate": "2023-07-01",
-      "endDate": "2023-11-30",
+      "name": "The Exploration Company",
+      "position": "NYX Capsule Flight Software Engineer",
+      "startDate": "2025-01-01",
       "highlights": [
-        "Research scholarship: *Development of a test platform for CubeSats* — Polytechnic University of Turin."
+        "Developed flight software for the NYX visiting vehicle.",
+        "Driven the software design, requirements definition, implementation and",
+	"testing as the owner of the subsystems:",
+        "- TCS, Power, ECLSS subsystems",
+        "- Developed hight fidelity avionics simulator of the International Berthing and Docking Mechanism",
+        "- Developed a model based code-generation tool utilized to support implementation",
+	"and qualification of the on-board software."
       ]
     },
     {
-      "name": "Polytechnic University of Turin / DIMEAS",
-      "location": "Turin, Italy",
-      "position": "Research Fellowship",
-      "startDate": "2022-10-01",
-      "endDate": "2023-07-31",
+      "name": "Embedded Brains GmbH & Co. KG",
+      "position": "RTEMS Kernel Software Engineer",
+      "startDate": "2024-04-01",
+      "endDate": "2025-01-01",
       "highlights": [
-        "Research scholarship: *Development of a test platform for CubeSats* — Polytechnic University of Turin."
+        "Worked on RTEMS ECSS-Class B Qualification Data Packages for key european and international aerospace companies",
+        "Contributed to the RTEMS 6 public mainline release.",
+        "Implemented extensions of the SMP Kernel to support Asymmetryc Multiprocessing platforms"
       ]
     },
     {
-      "name": "Polytechnic University of Turin / DIMEAS",
-      "location": "Turin, Italy",
-      "position": "AIV&T Manager",
+      "name": "Department of Aerospace Engineering, Systems Engineering research group",
+      "location": "PoliTO",
+      "position": "AIV&T Manager SPEI-SATELLES",
       "startDate": "2023-01-01",
+      "endDate": "2023-08-30",
       "highlights": [
-        "AIV&T Manager for the **SPEI-SATELLES** 3U CubeSat mission — flight mission sponsored by the Italian Space Agency, in orbit and operative since 12/06/2023.",
-        "Designed, supervised and contributed to the execution of the spacecraft AIV&T campaign: functional, performance and environmental tests.",
-        "Contributed to the definition of systems architecture and on-board software requirements.",
-        "Executed the final integration at SpaceX facility, Vandenberg Space Force Base — campaign completed in 3 months, delivering a fully operative spacecraft."
+        "AIV&T Manager for the **SPEI-SATELLES** 3U CubeSat mission sponsored by the Italian Space Agency, operative since 12/06/2023.",
+        "Designed, coordinated and managed the platform AIV&T campaign: functional, performance and environmental tests.",
+        "Designed the system level avionics architecture and on-board software requirements.",
+        "Executed the final integration at SpaceX facility, Vandenberg Space Force Base."
       ]
     },
     {
-      "name": "Polytechnic University of Turin / DIMEAS",
-      "location": "Turin, Italy",
-      "position": "Embedded Software Engineer",
-      "startDate": "2022-09-01",
-      "endDate": "2023-01-31",
-      "highlights": [
-        "Procurement contract ESA-Prop3+ for ESA–Electric Propulsion Laboratory, in collaboration with T4i – Technology for Propulsion and Innovation.",
-        "Integrated improved RF and magnetic field sensors; simplified software interfaces and reduced technical debt in the C&DH subsystem; implemented a TIG telemetry management stack."
-      ]
-    },
-    {
-      "name": "Polytechnic University of Turin / DIMEAS",
-      "location": "Turin, Italy",
+      "name": "Department of Aerospace Engineering, Systems Engineering research group",
+      "location": "PoliTO",
       "position": "Avionics Systems Engineer",
       "startDate": "2021-09-01",
-      "endDate": "2022-03-31",
+      "endDate": "2023-03-31",
       "highlights": [
-        "Procurement contract ESA-Prop3+ for ESA–Electric Propulsion Laboratory, in collaboration with T4i – Technology for Propulsion and Innovation.",
-        "ESA-Prop3: 12U CubeSat test platform to evaluate mutual effects and interface requirements of electric propulsion systems on spacecraft avionics.",
-        "Joined at end of Phase C; contributed to on-board software, AIV&T campaign, integration with Regulus-ePS, and propulsion test campaign at ESA-EPL, Noordwijk."
+        "Procurement contract ESA-Prop3+ commissioned by the ESA–Electric Propulsion Laboratory, in consortium with T4i – Technology for Propulsion and Innovation.",
+        "ESA-Prop3: 12U CubeSat test platform to evaluate mutual effects of electric propulsion systems on spacecraft avionics.",
+	"Designed platform avionics system architecture, developed on-board software, handled reviews with ESTEC Electric Propulsion laboratory,",
+	"Conducted the integration with Regulus-ePS and the commissioning test campaign at ESA-EPL, Noordwijk",
+	"Received research scholarship: *Development of a 12U CubeSat test platform* — Polytechnic University of Turin."
       ]
     },
     {
       "name": "Polytechnic University of Turin / CubeSat Team",
       "location": "Turin, Italy",
-      "position": "R&D Group Lead",
+      "position": "R&D Team Lead",
       "startDate": "2022-02-01",
       "endDate": "2022-10-31",
       "highlights": [
-        "Led and coordinated a group of international students developing technologies for earth observation imaging sensors.",
-        "Resulted in a Super Resolution reconstruction algorithm targeting reduction of payload data volume.",
-        "Research included benchmarking and evaluation of Deep Learning models for on-board image processing."
+        "Led the research and development section of the Polytechnic University of Turin CubeSat Team,",
+	"managing a team of students in developing an imaging payload compatible with CubeSat platforms."
       ]
     }
   ],
@@ -123,6 +118,7 @@
       "area": "Aerospace Engineering — Space Track",
       "studyType": "Master's Degree",
       "startDate": "2021-01-01",
+      "endDate": "2023-04-01",
       "summary": "Thesis: *Development and Verification of an Imaging System for PocketQube Satellites*"
     },
     {

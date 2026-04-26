@@ -82,7 +82,14 @@
                 <div class="cv-entry__header">
                     <div class="cv-entry__meta">
                         <h3 class="cv-entry__title">{{ work.position }}</h3>
-                        <span class="cv-entry__org">{{ work.name }}{% if work.location %} · {{ work.location }}{% endif %}</span>
+			<span class="cv-entry__org">
+			    {% if work.url %}
+				<a href="{{ work.url }}" target="_blank" rel="noopener noreferrer">{{ work.name }}</a>
+			    {% else %}
+				{{ work.name }}
+			    {% endif %}
+			    {% if work.location %} · {{ work.location }}{% endif %}
+			</span>
                     </div>
                     <time class="cv-entry__date">
                         {{ work.startDate | date(format="%b %Y") }}–{% if work.endDate %}{{ work.endDate | date(format="%b %Y") }}{% else %}present{% endif %}

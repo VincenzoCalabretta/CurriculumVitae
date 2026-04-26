@@ -7,8 +7,7 @@
     "profiles": [
       { "network": "GitLab",   "url": "gitlab.com/VincenzoCalabretta" },
       { "network": "LinkedIn", "url": "linkedin.com/in/vincenzo-calabretta" }
-    ],
-    "summary": "I am very good "
+    ]
   },
 
   "work": [
@@ -17,20 +16,21 @@
       "position": "NYX Capsule Flight Software Engineer",
       "startDate": "2025-01-01",
       "highlights": [
-        "Developed flight software for the NYX visiting vehicle, specifically the TCS, Power, ECLSS functional chains.",
-        "Worked on the integration of the International Berthing and Docking Mechanism and developed a simulator for automated testing.",
+        "Developed flight software for the [NYX visiting vehicle](https://www.exploration.space/nyx), specifically the TCS, Power, ECLSS functional chains.",
+        "Worked on the integration of the [International Berthing and Docking Mechanism](https://ir.redwirespace.com/news-events/press-releases/detail/212/redwire-awarded-contract-to-provide-spacecraft-docking) and developed a simulator for automated testing.",
         "Developed a declarative model based code-generation tool to support implementation and qualification of the on-board software."
       ]
     },
     {
-      "name": "Embedded Brains GmbH & Co. KG",
+      "name": "Embedded Brains GmbH",
       "position": "RTEMS Kernel Software Engineer",
       "startDate": "2024-04-01",
       "endDate": "2025-01-01",
       "highlights": [
-        "Developed RTEMS solutions for european and international aerospace companies",
+        "Developed [RTEMS](https://www.rtems.org/) solutions and provided technical support for european and international aerospace companies",
         "Contributed PRs to the RTEMS 6 public mainline release.",
-        "Developed and qualified RTEMS Board Support Packages to ECSS Class B specification.",
+        "Developed and qualified Board Support Packages to ECSS Class B specification.",
+        "Provided IV&V service towards our clients.",
         "Implemented extensions of the kernel to support Asymmetryc Multiprocessing configurations."
       ]
     },
@@ -84,25 +84,25 @@
   "publications": [
     {
       "name": "From design to delivery in three months: the fast development of a 3U CubeSat",
-      "publisher": "74th International Astronautical Congress",
+      "publisher": "74th IAC",
       "releaseDate": "2023-01-01",
       "url": "https://iafastro.directory/iac/paper/id/79829/summary/"
     },
     {
       "name": "In-orbit thermal characterization of a 3U CubeSat and validation of an in-house developed tool for thermal analysis",
-      "publisher": "74th International Astronautical Congress",
+      "publisher": "74th IAC",
       "releaseDate": "2023-01-01",
       "url": "https://iafastro.directory/iac/paper/id/79816/summary/"
     },
     {
       "name": "Environmental test campaign of a 12U CubeSat Test Platform equipped with an Ambipolar Plasma Thruster",
-      "publisher": "73rd International Astronautical Congress (Speaker)",
+      "publisher": "73rd IAC (Speaker)",
       "releaseDate": "2022-01-01",
       "url": "https://iafastro.directory/iac/paper/id/71496/summary/"
     },
     {
       "name": "3U CubeSat mission to assess vegetation hydration status and hydrogeological instability risk",
-      "publisher": "73rd International Astronautical Congress",
+      "publisher": "73rd IAC",
       "releaseDate": "2022-01-01",
       "url": "https://iafastro.directory/iac/paper/id/72036/summary/"
     }
@@ -111,52 +111,44 @@
 
   "skills": [
     { "name": "Embedded Systems Engineering", "level": "category" },
+
     { "name": "Programming Languages", "level": "group", "keywords": [
-	"Expertise:",
-        "C, C++, Python, MATLAB/Simulink, Starlark",
-	"Familiarity:",
-	"Rust, Lua, UML."
+        "C",
+	"C++",
+	"Rust",
+	"Python",
+	"MATLAB/Simulink",
+	"Starlark",
+	"Lua"
     ]},
 
-    { "name": "Operating Systems", "level": "group", "keywords": [
-        "Linux: drivers development, kernel patching & debugging, flight avionics deployment, personal cloud deployment, device tree, U-boot",
-        "RTEMS: Classic & POSIX API, build & debug tools, BSP for STM32L4R9, low-level RTOS init"
+    { "name": "RTOS Development", "level": "group", "keywords": [
+	"RTEMS: Development tools, knowledge of the os internals",
+	"specification system",
+	"ability to develop application software utilizing both classic & POSIX API",
+	"ability to develop board support packages for new platforms",
+        "Linux: drivers development, kernel patching & debugging, board bringups, device tree, U-boot",
+        "GNU linker, linker scripts, executable formats binary strucutures and memory layouts.",
+	"Deterministic an hermetic cross-compilation toolchains with bazel",
+	"QEMU, advantage usage and definition of new platforms."
     ]},
 
-    { "name": "Hardware Targets", "level": "group", "keywords": [
-        "ARM920T", "ARM926EJ-S", "ARM Cortex-M4", "RISC-V Kendryte K210", "RISC-V Xuantie C910"
+    { "name": "Flight software frameworks", "level": "group", "keywords": [
+      "Experience with Nasa CFS.",
+      "Odessey space research ENCORE Flight Software Framework."
     ]},
 
-    { "name": "Low-Level Knowledge", "level": "group", "keywords": [
-        "ELF executable format (specs, binary structures, memory layout)",
-        "GNU linker & linker scripts"
-    ]},
-
-    { "name": "Development Tools", "level": "group", "keywords": [
-        "Git", "GDB", "GNU Make / CMake / Waf", "Buildroot", "Valgrind",
-        "Radare2 / Ghidra", "Neovim / Tmux", "Docker", "Doxygen",
-        "grep, sed, find, ssh, ..."
+    { "name": "Qualification and I&VV", "level": "group", "keywords": [
+      "Developed test suites to support NASA SRP and ESA Class A and B ECSS qualification."
     ]},
 
     { "name": "Communication Interfaces", "level": "group", "keywords": [
-        "I2C", "SPI (single/dual/quad/octo)", "USART (RS232 / RS422 / RS485)", "CAN"
-    ]},
-
-    { "name": "Virtualization", "level": "group", "keywords": [
-        "QEMU", "Renode", "KVM", "Proxmox"
-    ]},
-
-    { "name": "Software Libraries", "level": "group", "keywords": [
-        "OpenCV", "VTK", "ODEINT", "Boost / Eigen", "LibJpeg"
-    ]},
-
-    { "name": "Telemetry Stack", "level": "group", "keywords": [
-        "InfluxDB", "Telegraf", "Grafana"
+        "MIL-STD-1553", "SpaceWire", "SPI (single/dual/quad/octo)", "USART (RS232 / RS422 / RS485)", "CAN"
     ]},
 
     { "name": "Tools of the trade", "level": "group", "keywords": [
         "Lauterbach, segger and OpenProbe debuggers", "Oscilloscopes",
-	"Logic and Network analyzers", "Soldering iron"
+	"Logic and Network analyzers"
     ]},
 
     { "name": "Space Systems", "level": "category" },
@@ -164,7 +156,9 @@
     { "name": "ESA Methodology", "level": "group", "keywords": [
         "TODO: Space Avionics System design",
         "TODO: RDL",
-        "TODO: Distributed redundancy compputing"
+        "TODO: Distributed redundancy compputing",
+	"TODO: CCSDS ECSS"
+
     ]},
 
     { "name": "ESA Methodology", "level": "group", "keywords": [
@@ -173,15 +167,14 @@
     ]},
 
     { "name": "Systems Engineering & Mission Analysis", "level": "group", "keywords": [
-        "Complex mission scenario analysis (Julia, MATLAB/Simulink)",
-        "CubeSat-class and PocketQube spacecraft design",
-        "Full product lifecycle (Phase 0/A to E)",
-        "Space debris risk analysis — MASTER, DRAMA",
-        "Document-based and model-based SE practices"
+        "Followed products across the complete product lifecycle (Phase 0/A to E)",
+        "Document-based and model-based SE practices",
+        "UML-based tools",
+        "Space debris risk analysis — MASTER, DRAMA"
     ]},
 
     { "name": "GNC & Orbital Mechanics", "level": "group", "keywords": [
-        "GNC algorithm design & implementation in C/C++",
+        "Ability to design and implement GNC algorithms in C/C++",
         "Orbital and attitude dynamics simulation",
         "Close operations and formation flying control"
     ]},
@@ -201,15 +194,15 @@
         "JTAG / SWD debug tools", "Software tracing tools"
     ]},
 
-    { "name": "CAD & Simulation Tools", "level": "group", "keywords": [
-        "EAGLE / KiCAD (PCB design)",
+    { "name": "CAD & Analysis Tools", "level": "group", "keywords": [
+        "AltiumDesign, KiCAD (PCB design)",
         "SolidWorks / Fusion360 (mechanical design)",
         "MSC Patran / Nastran (mechanical analysis)",
-        "MSC Adams (multibody)", "CoppeliaSim (robotics)", "Pepper SDK (humanoid robot)"
+        "MSC Adams (multibody)", "CoppeliaSim (robotics)"
     ]},
 
     { "name": "Languages", "level": "group", "keywords": [
-        "Italian — native", "English — fluent", "French — beginner"
+        "Italian (native)", "English (fluent)", "French (beginner)"
     ]}
   ],
 

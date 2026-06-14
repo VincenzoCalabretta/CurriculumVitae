@@ -125,34 +125,31 @@
     </section>
     {% endif %}
 
-    {#
-        Skills use a "level" field to drive layout:
-          level = "category"  -> named category block with two-col layout inside
-          level = "group"     -> bold sub-heading with inline keyword list
-          level = "item"      -> regular entry with sub-bullet keywords
-          (omitted/other)     -> same as "item"
-
-        Example resume.json:
-          { "name": "Embedded Systems Engineering", "level": "category" }
-          { "name": "Programming Languages", "level": "group",
-            "keywords": ["C (7+ yrs)", "C++ (2+ yrs)", "Python"] }
-          { "name": "Linux", "level": "item",
-            "keywords": ["drivers", "kernel patching", "device tree"] }
-    #}
     {% if resume.skills %}
     <section class="cv-section">
         <h2 class="cv-section__title">Skills</h2>
         <div class="cv-section__body">
             <div class="skills-two-col">
                 {% for skill in resume.skills %}
-                <div class="skills-entry">
-                    <span class="skill-name">{{ skill.name }}:</span>
-                    {% if skill.keywords %}
-                    <span class="skill-kw-list">
-                        {{ skill.keywords | join(sep=", ") }}
-                    </span>
+                    {% if skill.level == "category" %}
+                    <div class="skills-category__title">{{ skill.name }}</div>
+                    {% elif skill.level == "group" %}
+                    <div class="skills-group">
+                        <div class="skills-group__label">{{ skill.name }}</div>
+                        {% if skill.keywords %}
+                        <ul class="skills-inline">
+                            {% for kw in skill.keywords %}<li>{{ kw }}</li>{% endfor %}
+                        </ul>
+                        {% endif %}
+                    </div>
+                    {% else %}
+                    <div class="skills-entry">
+                        <span class="skill-name">{{ skill.name }}:</span>
+                        {% if skill.keywords %}
+                        <span class="skill-kw-list">{{ skill.keywords | join(sep=", ") }}</span>
+                        {% endif %}
+                    </div>
                     {% endif %}
-                </div>
                 {% endfor %}
             </div>
         </div>

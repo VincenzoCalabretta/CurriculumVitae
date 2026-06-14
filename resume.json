@@ -173,10 +173,36 @@
     ]}
   ],
 
-  "projects": [
+  "collaborations": [
     {
-      "name": "International & National Lab Visits",
-      "description": "**T4i Lab**, Padua — integration test of the REGULUS electric propulsion system. **ESTEC-EPL**, Noordwijk — verification test campaign of ESA-PROP3, including test fire of the integrated REGULUS thruster. **D-Orbit cleanroom**, Como — integration of SPEI-SATELLES with the ION CubeSat Carrier. **Tyvak International**, Turin — thermal environmental test campaign and CommSys calibration of SPEI-SATELLES. **SpaceX cleanroom**, Vandenberg AFB — integration of SPEI-SATELLES with Falcon 9 launch vehicle."
+      "name": "ESA – ESTEC Electric Propulsion Laboratory",
+      "location": "Noordwijk, Netherlands",
+      "description": "Verification test campaign of ESA-PROP3, including integrated test fire of the REGULUS ambipolar thruster.",
+      "logo": "logos/esa.svg"
+    },
+    {
+      "name": "T4i – Technology for Propulsion and Innovation",
+      "location": "Padua, Italy",
+      "description": "Integration test of the REGULUS electric propulsion system on the ESA-PROP3 12U CubeSat platform.",
+      "logo": "logos/t4i.png"
+    },
+    {
+      "name": "D-Orbit",
+      "location": "Como, Italy",
+      "description": "Integration of SPEI-SATELLES with the ION CubeSat Carrier for launch and deployment services.",
+      "logo": "logos/dorbit.svg"
+    },
+    {
+      "name": "Tyvak International",
+      "location": "Turin, Italy",
+      "description": "Thermal environmental test campaign and CommSys calibration of the SPEI-SATELLES 3U CubeSat.",
+      "logo": "logos/tyvak.png"
+    },
+    {
+      "name": "SpaceX",
+      "location": "Vandenberg AFB, California",
+      "description": "Integration of SPEI-SATELLES with the Falcon 9 launch vehicle at the SpaceX cleanroom facilities.",
+      "logo": "logos/spacex.svg"
     }
   ],
 

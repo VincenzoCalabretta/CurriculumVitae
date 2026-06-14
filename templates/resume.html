@@ -184,19 +184,20 @@
     </section>
     {% endif %}
 
-    {% if resume.projects %}
+    {% if resume.collaborations %}
     <section class="cv-section">
-        <h2 class="cv-section__title">Open Source &amp; Projects</h2>
+        <h2 class="cv-section__title">Collaborations &amp; Lab Work</h2>
         <div class="cv-section__body">
-            <ul class="cv-prose-list">
-                {% for project in resume.projects %}
-                <li>
-                    <em class="project-name">{{ project.name }}</em>
-                    {% if project.url %}<code class="project-url">{{ project.url }}</code>{% endif %}
-                    {% if project.description %}— {{ project.description | markdown(inline=true) | safe }}{% endif %}
-                </li>
+            <div class="collab-grid">
+                {% for collab in resume.collaborations %}
+                <div class="collab-card">
+                    <img class="collab-logo" src="../images/{{ collab.logo }}" alt="{{ collab.name }}" />
+                    <div class="collab-name">{{ collab.name }}</div>
+                    <div class="collab-location">{{ collab.location }}</div>
+                    <p class="collab-desc">{{ collab.description }}</p>
+                </div>
                 {% endfor %}
-            </ul>
+            </div>
         </div>
     </section>
     {% endif %}

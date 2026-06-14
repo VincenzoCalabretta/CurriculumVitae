@@ -437,6 +437,48 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
     color: var(--light);
 }
 
+/* ── COLLABORATIONS & LAB WORK ───────────────────────────────── */
+.collab-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.42rem 2rem;
+}
+
+.collab-card {
+    break-inside: avoid;
+    display: flex;
+    flex-direction: column;
+    gap: 0.04rem;
+}
+
+.collab-logo {
+    display: inline-block;
+    height: 22px;
+    width: auto;
+    margin-bottom: 0.2rem;
+}
+
+.collab-name {
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--black);
+}
+
+.collab-location {
+    font-family: var(--font-mono);
+    font-size: var(--sz-xs);
+    color: var(--light);
+    letter-spacing: 0.02em;
+}
+
+.collab-desc {
+    font-size: 0.87rem;
+    color: var(--ink);
+    line-height: 1.36;
+    margin-top: 0.06rem;
+}
+
 /* ── ASIDE / DATES ───────────────────────────────────────────── */
 .cv-aside { font-family: var(--font-mono); font-size: var(--sz-xs); color: var(--light); margin-left: 0.4rem; }
 .cv-aside--date { white-space: nowrap; }
@@ -447,6 +489,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
     .cv-header { }
     .cv-summary .two-col,
     .skills-two-col { column-count: 1; }
+    .collab-grid { grid-template-columns: 1fr; }
     .cv-entry__header { flex-direction: column; gap: 0.05rem; }
     .cv-org-header { flex-direction: column; }
 }

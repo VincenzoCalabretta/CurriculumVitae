@@ -191,7 +191,7 @@
             <div class="collab-grid">
                 {% for collab in resume.collaborations %}
                 <div class="collab-card">
-                    <img class="collab-logo" src="../images/{{ collab.logo }}" alt="{{ collab.name }}" />
+                    <img class="collab-logo" src="../images/{{ collab.logo }}" alt="{{ collab.name }}"{% if collab.logoStyle %} style="{{ collab.logoStyle }}"{% endif %} />
                     <div class="collab-name">{{ collab.name }}</div>
                     <div class="collab-location">{{ collab.location }}</div>
                     <p class="collab-desc">{{ collab.description }}</p>

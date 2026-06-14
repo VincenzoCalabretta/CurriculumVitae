@@ -181,10 +181,17 @@
       "logo": "logos/esa.svg"
     },
     {
+      "name": "SpaceX",
+      "location": "Vandenberg AFB, California",
+      "description": "Integration of SPEI-SATELLES with the Falcon 9 launch vehicle at the SpaceX cleanroom facilities.",
+      "logo": "logos/spacex.svg"
+    },
+    {
       "name": "T4i – Technology for Propulsion and Innovation",
       "location": "Padua, Italy",
       "description": "Integration test of the REGULUS electric propulsion system on the ESA-PROP3 12U CubeSat platform.",
-      "logo": "logos/t4i.png"
+      "logo": "logos/t4i.png",
+      "logoStyle": "width: 50px; height: 23px; display: block; margin: 0 auto"
     },
     {
       "name": "D-Orbit",
@@ -196,13 +203,8 @@
       "name": "Tyvak International",
       "location": "Turin, Italy",
       "description": "Thermal environmental test campaign and CommSys calibration of the SPEI-SATELLES 3U CubeSat.",
-      "logo": "logos/tyvak.png"
-    },
-    {
-      "name": "SpaceX",
-      "location": "Vandenberg AFB, California",
-      "description": "Integration of SPEI-SATELLES with the Falcon 9 launch vehicle at the SpaceX cleanroom facilities.",
-      "logo": "logos/spacex.svg"
+      "logo": "logos/tyvak.png",
+      "logoStyle": "width: 200px; height: 22px; display: block; margin: 0 auto"
     }
   ],
 

@@ -30,8 +30,8 @@
     --lead:     1.4;
 
     /* Page geometry matching \usepackage[margin=0.5in] */
-    --margin-x: 5mm;
-    --margin-y: 5mm;
+    --margin-x: 4mm;
+    --margin-y: 4mm;
     --page-w:   210mm;
 
     --gap-section: 0.65rem;

@@ -19,8 +19,8 @@
       "highlights": [
         "Developing flight software for the [NYX visiting vehicle](https://www.exploration.space/nyx), scheduled to dock to the International Space Station in 2029.",
         "Implementing the software controlling the Thermal Control System, Power and Environmental Control System.",
-        "Integrated the [International Berthing and Docking Mechanism](https://ir.redwirespace.com/news-events/press-releases/detail/212/redwire-awarded-contract-to-provide-spacecraft-docking) and developed a simulator for automated testing.",
-        "Developed a declarative model based systems engineering and code-generation tool to support implementation and qualification of the on-board software."
+        "Integrated the [International Berthing and Docking Mechanism](https://rdw.com/newsroom/testing-campaign-for-redwires-international-berthing-and-docking-mechanism-successfully-completed/) and developed a simulator for automated testing.",
+        "Developed a declarative MBSE code-generation tool to support implementation and qualification of the on-board software."
       ]
     },
     {
@@ -106,17 +106,34 @@
     { "name": "Embedded Systems Engineering", "level": "category" },
 
     { "name": "Programming Languages", "level": "group", "keywords": [
-        "C", "C++", "Rust", "Python", "MATLAB and Simulink", "Starlark", "Lua"
+        "C", "C++", "Rust", "Python", "MATLAB", "Starlark", "Lua"
     ]},
 
-    { "name": "RTOS Development", "level": "group", "keywords": [
-        "RTEMS: Development tools, knowledge of the os internals",
-        "ability to develop application software utilizing both classic & POSIX API",
-        "ability to develop board support packages for new platforms",
-        "Linux: drivers development, kernel patching & debugging, board bringups, device tree, U-boot",
-        "GNU linker, linker scripts, executable formats binary strucutures and memory layouts.",
+	  
+
+    { "name": "RTEMS & Linux", "level": "group", "keywords": [
+        "RTEMS internals: scheduler, object management, interrupt subsystem",
+        "Board Support Package development and qualification",
+        "SMP and AMP multiprocessing extensions",
+        "SPARC/LEON, ARM-64/32, PowerPC architectures",
+        "Bare metal driver development, MPU/MMU configuration",
+        "U-boot, ARM multi-level bootoloaders"
+    ]},
+
+    { "name": "Real time application development", "level": "group", "keywords": [
+        "Real-time, interrupt-driven application development in C and C++",
+        "Byzantine fault-tolerant distributed architectures (async and sync)",
+        "Lock-free and wait-free data structures for concurrent embedded systems",
+        "Memory-safe patterns, static allocation, deterministic execution patterns",
+        "Watchdog supervision, health monitoring and autonomous fault recovery"
+    ]},
+
+    { "name": "Build & Toolchains", "level": "group", "keywords": [
+        "GNU linker, linker scripts, executable formats and memory layouts",
         "Deterministic and hermetic cross-compilation toolchains with Bazel",
-        "QEMU, advanced usage and definition of new platforms."
+        "Development environment management with Nix or Docker",
+        "QEMU, use and definition of new targets",
+        "CBMC bounded model checking"
     ]},
 
     { "name": "Flight Software Frameworks", "level": "group", "keywords": [
@@ -124,48 +141,37 @@
         "Odyssey Space Research ENCORE Flight Software Framework"
     ]},
 
+    { "name": "Debugging & Profiling", "level": "group", "keywords": [
+        "Debugging with Lauterbach Trace32, Segger J-Link, OpenProbe",
+        "GDB remote debugging, GDB customization trough the python subsystem",
+        "Hardware trace, logic and protocol analyzers",
+        "AddressSanitizer, ThreadSanitizer, UBSan",
+        "Execution time profiling, WCET measurement"
+    ]},
+
     { "name": "Qualification and IV&V", "level": "group", "keywords": [
         "Developed test suites to support NASA SRP and ESA Class A and B ECSS qualification.",
-        "Experience with the qualification process and ancillary tools (static and formal analysis)."
+        "Experience with the qualification process and ancillary tools (static and formal analysis).",
+        "Experience with end to end space product developmet lifecycle",
+        "Design and implementation of verification plans and test campaigns"
     ]},
 
     { "name": "Communication Interfaces", "level": "group", "keywords": [
         "MIL-STD-1553", "SpaceWire", "SPI (single/dual/quad/octo)", "USART (RS232 / RS422 / RS485)", "CAN"
     ]},
 
-    { "name": "Tools of the trade", "level": "group", "keywords": [
+    { "name": "Other tools of the trade", "level": "group", "keywords": [
+        "Oscilloscope", "Network analyzer", "Logic analyzer",
+        "JTAG / SWD debug tools", "Software tracing tools",
+        "AltiumDesign, KiCAD, Xilinx Vivado",
         "Lauterbach, Segger and OpenProbe debuggers", "Oscilloscopes",
         "Logic and Network analyzers, soldering iron and flux :)"
     ]},
 
-    { "name": "Space Systems", "level": "category" },
-
-    { "name": "Systems Engineering & Mission Analysis", "level": "group", "keywords": [
-        "Followed products across the complete product lifecycle (Phase 0/A to E)",
-        "Document-based and model-based Systems Engineering practices",
-        "Space debris risk analysis — MASTER, DRAMA"
-    ]},
-
     { "name": "GNC & Orbital Mechanics", "level": "group", "keywords": [
-        "Ability to design and implement GNC algorithms in C/C++",
+        "Design and implementation of GNC algorithms in C/C++/Rust",
         "Orbital and attitude dynamics simulation",
         "Close operations and formation flying control"
-    ]},
-
-    { "name": "AIV&T", "level": "category" },
-
-    { "name": "Verification & Test", "level": "group", "keywords": [
-        "Verification plan and test campaign design",
-        "Test bench design", "Cleanroom procedures",
-        "Oscilloscope", "Network analyzer", "Logic analyzer",
-        "JTAG / SWD debug tools", "Software tracing tools"
-    ]},
-
-    { "name": "CAD & Analysis Tools", "level": "group", "keywords": [
-        "AltiumDesign, KiCAD (PCB design)",
-        "SolidWorks / Fusion360 (mechanical design)",
-        "MSC Patran / Nastran (mechanical analysis)",
-        "MSC Adams (multibody)"
     ]},
 
     { "name": "Languages", "level": "group", "keywords": [
@@ -196,7 +202,7 @@
     {
       "name": "D-Orbit",
       "location": "Como, Italy",
-      "description": "Integration of SPEI-SATELLES with the ION CubeSat Carrier for launch and deployment services.",
+      "description": "Fit and deployment test of SPEI-SATELLES with the ION CubeSat Carrier.",
       "logo": "logos/dorbit.svg"
     },
     {

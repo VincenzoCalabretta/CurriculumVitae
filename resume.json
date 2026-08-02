@@ -29,11 +29,11 @@
       "startDate": "2024-04-01",
       "endDate": "2025-01-01",
       "highlights": [
-        "Developed custom [RTEMS](https://www.rtems.org/) solutions and provided technical support for european and international space companies.",
+        "Developed custom [RTEMS](https://www.rtems.org/) solutions and provided technical support for European and international space companies.",
         "Contributed PRs to the RTEMS 6 public mainline release.",
         "Developed and qualified Board Support Packages to ECSS Class B specification.",
-        "Provided Independend Validation and Verification services to aerospace customers.",
-        "Implemented extensions of the kernel to support Asymmetryc Multiprocessing."
+        "Provided Independent Validation and Verification services to aerospace customers.",
+        "Implemented extensions of the kernel to support Asymmetric Multiprocessing."
       ]
     },
     {
@@ -56,21 +56,11 @@
       "startDate": "2021-09-01",
       "endDate": "2023-03-31",
       "highlights": [
-        "Woeked as avionics systems engineer and software developer for the ESA-uProp3 commissioned by the ESA–Electric Propulsion Laboratory, in consortium with T4i – Technology for Propulsion and Innovation.",
+        "Worked as avionics systems engineer and software developer for the ESA-uProp3 commissioned by the ESA–Electric Propulsion Laboratory, in consortium with T4i – Technology for Propulsion and Innovation.",
         "ESA-Prop3 is a 12U CubeSat test platform to evaluate effects of electric propulsion systems on spacecraft avionics.",
-        "Designed platform avionics system architecture, developed on-board software, handled reviews with ESTEC Electric Propulsion laboratory,",
+        "Designed platform avionics system architecture, developed on-board software, handled reviews with ESTEC Electric Propulsion laboratory.",
         "Planned and conducted the integration test campaign with [Regulus-ePS](https://www.t4innovation.com/regulus-electric-propulsion/) and the commissioning test campaign at ESA-EPL, Noordwijk",
         "Received research scholarship: *Development of a 12U CubeSat test platform* — Polytechnic University of Turin."
-      ]
-    },
-    {
-      "name": "Polytechnic University of Turin / CubeSat Team",
-      "location": "Turin, Italy",
-      "position": "R&D Team Lead",
-      "startDate": "2022-02-01",
-      "endDate": "2022-10-31",
-      "highlights": [
-        "Led the research and development section of the Polytechnic University of Turin CubeSat Team, managing a team of students in developing an imaging payload compatible with CubeSat platforms."
       ]
     }
   ],
@@ -103,27 +93,24 @@
   ],
 
   "skills": [
-    { "name": "Embedded Systems Engineering", "level": "category" },
+    { "name": "Flight Software & Embedded Systems", "level": "category" },
 
     { "name": "Programming Languages", "level": "group", "keywords": [
         "C", "C++", "Rust", "Python", "MATLAB", "Starlark", "Lua"
     ]},
 
-	  
-
-    { "name": "RTEMS & Linux", "level": "group", "keywords": [
+    { "name": "RTOS & Low-Level Systems", "level": "group", "keywords": [
         "RTEMS internals: scheduler, object management, interrupt subsystem",
         "Board Support Package development and qualification",
         "SMP and AMP multiprocessing extensions",
         "SPARC/LEON, ARM-64/32, PowerPC architectures",
         "Bare metal driver development, MPU/MMU configuration",
-        "U-boot, ARM multi-level bootoloaders"
+        "U-boot, ARM multi-level bootloaders"
     ]},
 
-    { "name": "Real time application development", "level": "group", "keywords": [
+    { "name": "Real-Time Application Development", "level": "group", "keywords": [
         "Real-time, interrupt-driven application development in C and C++",
         "Byzantine fault-tolerant distributed architectures (async and sync)",
-        "Lock-free and wait-free data structures for concurrent embedded systems",
         "Memory-safe patterns, static allocation, deterministic execution patterns",
         "Watchdog supervision, health monitoring and autonomous fault recovery"
     ]},
@@ -136,36 +123,36 @@
         "CBMC bounded model checking"
     ]},
 
-    { "name": "Flight Software Frameworks", "level": "group", "keywords": [
-        "NASA Core Flight System (cFS)",
-        "Odyssey Space Research ENCORE Flight Software Framework"
-    ]},
-
     { "name": "Debugging & Profiling", "level": "group", "keywords": [
-        "Debugging with Lauterbach Trace32, Segger J-Link, OpenProbe",
-        "GDB remote debugging, GDB customization trough the python subsystem",
+        "Lauterbach Trace32, Segger J-Link, OpenProbe hardware debuggers",
+        "GDB remote debugging, GDB customization through the Python subsystem",
         "Hardware trace, logic and protocol analyzers",
         "AddressSanitizer, ThreadSanitizer, UBSan",
         "Execution time profiling, WCET measurement"
     ]},
 
-    { "name": "Qualification and IV&V", "level": "group", "keywords": [
-        "Developed test suites to support NASA SRP and ESA Class A and B ECSS qualification.",
-        "Experience with the qualification process and ancillary tools (static and formal analysis).",
-        "Experience with end to end space product developmet lifecycle",
-        "Design and implementation of verification plans and test campaigns"
+    { "name": "Flight Software Frameworks", "level": "group", "keywords": [
+        "NASA Core Flight System (cFS)",
+        "Odyssey Space Research ENCORE Flight Software Framework"
     ]},
 
     { "name": "Communication Interfaces", "level": "group", "keywords": [
         "MIL-STD-1553", "SpaceWire", "SPI (single/dual/quad/octo)", "USART (RS232 / RS422 / RS485)", "CAN"
     ]},
 
-    { "name": "Other tools of the trade", "level": "group", "keywords": [
-        "Oscilloscope", "Network analyzer", "Logic analyzer",
-        "JTAG / SWD debug tools", "Software tracing tools",
-        "AltiumDesign, KiCAD, Xilinx Vivado",
-        "Lauterbach, Segger and OpenProbe debuggers", "Oscilloscopes",
-        "Logic and Network analyzers, soldering iron and flux :)"
+    { "name": "Space Systems Engineering", "level": "category" },
+
+    { "name": "Qualification & IV&V", "level": "group", "keywords": [
+        "Test suite development for NASA SRP and ESA ECSS Class A/B qualification",
+        "Static and formal analysis tools (CBMC, MISRA-C checkers)",
+        "End-to-end space product development lifecycle (Phase 0/A to E)",
+        "Verification plan design and test campaign execution"
+    ]},
+
+    { "name": "Systems Engineering", "level": "group", "keywords": [
+        "Document-based and model-based Systems Engineering (MBSE)",
+        "Avionics architecture design and on-board software requirements",
+        "Space debris risk analysis — MASTER, DRAMA"
     ]},
 
     { "name": "GNC & Orbital Mechanics", "level": "group", "keywords": [

@@ -18,6 +18,7 @@
       "startDate": "2025-01-01",
       "highlights": [
         "Developing flight software for the [NYX visiting vehicle](https://www.exploration.space/nyx), scheduled to dock to the International Space Station in 2029.",
+        "Developed Flight Computer BSP, RTOS integration, C and C++ runtime to support Encore Flight Software framework.",
         "Implementing the software controlling the Thermal Control System, Power and Environmental Control System.",
         "Integrated the [International Berthing and Docking Mechanism](https://rdw.com/newsroom/testing-campaign-for-redwires-international-berthing-and-docking-mechanism-successfully-completed/) and developed a simulator for automated testing.",
         "Developed a declarative MBSE code-generation tool to support implementation and qualification of the on-board software."
@@ -29,11 +30,11 @@
       "startDate": "2024-04-01",
       "endDate": "2025-01-01",
       "highlights": [
-        "Developed custom [RTEMS](https://www.rtems.org/) solutions and provided technical support for European and international space companies.",
         "Contributed PRs to the RTEMS 6 public mainline release.",
         "Developed and qualified Board Support Packages to ECSS Class B specification.",
-        "Provided Independent Validation and Verification services to aerospace customers.",
-        "Implemented extensions of the kernel to support Asymmetric Multiprocessing."
+        "Developed Asymmetric Multiprocessing kernel module.",
+        "Developed GCC patches to the RTEMS packaged gcc version to support soft atomics on custom silicon SoC.",
+        "Developed custom [RTEMS](https://www.rtems.org/) solutions and provided Independent Validation and Verification support for European and international space companies."
       ]
     },
     {

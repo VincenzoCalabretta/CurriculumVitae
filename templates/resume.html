@@ -107,6 +107,43 @@
     </section>
     {% endif %}
 
+    {% if resume.projects %}
+    <section class="cv-section">
+        <h2 class="cv-section__title">Projects</h2>
+        <div class="cv-section__body">
+            {% for project in resume.projects %}
+            <div class="cv-entry">
+                <div class="cv-entry__header">
+                    <div class="cv-entry__meta">
+                        <h3 class="cv-entry__title">
+                            {% if project.url %}
+                            <a href="{{ project.url }}" target="_blank" rel="noopener noreferrer">{{ project.name }}</a>
+                            {% else %}
+                            {{ project.name }}
+                            {% endif %}
+                        </h3>
+                        {% if project.keywords %}
+                        <span class="cv-entry__org">{{ project.keywords | join(sep=" · ") }}</span>
+                        {% endif %}
+                    </div>
+                    {% if project.startDate %}
+                    <time class="cv-entry__date">
+                        {{ project.startDate | date(format="%b %Y") }}–{% if project.endDate %}{{ project.endDate | date(format="%b %Y") }}{% else %}present{% endif %}
+                    </time>
+                    {% endif %}
+                </div>
+                {% if project.description %}<p class="cv-entry__summary">{{ project.description }}</p>{% endif %}
+                {% if project.highlights %}
+                <ul class="cv-entry__highlights">
+                    {% for h in project.highlights %}<li>{{ h | markdown(inline=true) | safe }}</li>{% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
     {% if resume.publications %}
     <section class="cv-section">
         <h2 class="cv-section__title">Research</h2>
@@ -180,24 +217,6 @@
                 {% endif %}
             </div>
             {% endfor %}
-        </div>
-    </section>
-    {% endif %}
-
-    {% if resume.collaborations %}
-    <section class="cv-section">
-        <h2 class="cv-section__title">Collaborations &amp; Lab Work</h2>
-        <div class="cv-section__body">
-            <div class="collab-grid">
-                {% for collab in resume.collaborations %}
-                <div class="collab-card">
-                    <img class="collab-logo" src="../images/{{ collab.logo }}" alt="{{ collab.name }}"{% if collab.logoStyle %} style="{{ collab.logoStyle }}"{% endif %} />
-                    <div class="collab-name">{{ collab.name }}</div>
-                    <div class="collab-location">{{ collab.location }}</div>
-                    <p class="collab-desc">{{ collab.description }}</p>
-                </div>
-                {% endfor %}
-            </div>
         </div>
     </section>
     {% endif %}

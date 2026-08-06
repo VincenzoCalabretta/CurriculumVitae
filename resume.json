@@ -1,7 +1,7 @@
 {
   "basics": {
     "name": "Vincenzo Calabretta",
-    "label": "Flight Software, RTEMS, Real Time Systems, Space Avionics.",
+    "label": "Systems & Compiler Engineer — RTOS Internals, Toolchains, MLIR/LLVM.",
     "email": "vincenzo.cal.main@gmail.com",
     "phone": "+39 340 750 6336",
     "profiles": [
@@ -31,9 +31,9 @@
       "endDate": "2025-01-01",
       "highlights": [
         "Contributed PRs to the RTEMS 6 public mainline release.",
+        "Extended GCC's atomic-builtin lowering to emit lock-based soft-atomic sequences for a custom silicon target lacking native atomic instructions, patching the backend's atomic expansion and validating generated codegen against the RTEMS SMP scheduler.",
         "Developed and qualified Board Support Packages to ECSS Class B specification.",
         "Developed Asymmetric Multiprocessing kernel module.",
-        "Developed GCC patches to the RTEMS packaged gcc version to support soft atomics on custom silicon SoC.",
         "Developed custom [RTEMS](https://www.rtems.org/) solutions and provided Independent Validation and Verification support for European and international space companies."
       ]
     },
@@ -66,6 +66,46 @@
     }
   ],
 
+  "projects": [
+    {
+      "name": "Rust std + Tokio Runtime Port to RTEMS",
+      "description": "Ported Rust's standard library and the Tokio async runtime to RTEMS — a target combination with no prior working implementation — validated by running rustc's own std test suite and Tokio's upstream test suite directly on-target.",
+      "url": "https://github.com/VincenzoCalabretta/reproducible_nix_rtems",
+      "startDate": "2026-04-30",
+      "endDate": "2026-05-29",
+      "keywords": ["Rust", "RTEMS", "build-std", "Tokio", "Target Specification", "Cross-compilation", "LLVM Coverage", "Bazel"],
+      "highlights": [
+        "Brought up Rust `std` on a custom `armv7-rtems-eabihf` target via `-Zbuild-std`, vendoring rustc's own `alloctests`/`coretests` suites and passing 997/998 tests on RTEMS 6.1 (QEMU Cortex-A9) across alloc, collections, io, fs, thread, sync, time and ffi.",
+        "Got the Tokio async runtime running on top, passing 2724/2725 of its upstream tests: implemented a custom `getrandom` backend (RTEMS has no entry in its target allowlist) and patched `mio`/`tokio` to gate Linux-only socket and `fallocate` assumptions absent from RTEMS's Newlib libc.",
+        "Built LLVM coverage instrumentation running inside RTEMS under QEMU and migrated the full build/test/coverage pipeline to Bazel with CI."
+      ]
+    },
+    {
+      "name": "Real-Time ARM SoC Trace Capture System (zub_1cg)",
+      "description": "Real-time trace/debug system for a dual-core Cortex-A53/Cortex-R5F SoC (Zynq UltraScale+): a from-scratch Rust + SystemVerilog reimplementation of the Orbtrace protocol sustaining ≥400 Mbit/s trace capture, plus bare-metal crash-postmortem infrastructure and custom cross-toolchains.",
+      "url": "https://github.com/VincenzoCalabretta/zub_1cg",
+      "startDate": "2026-08-01",
+      "keywords": ["SystemVerilog/RTL", "Real-Time Trace Capture", "AXI DMA", "ARMv7-R", "Bazel Cross-Toolchains", "Zynq UltraScale+"],
+      "highlights": [
+        "Reimplemented the Orbtrace real-time trace-capture protocol (TPIU/SWO demux, COBS framing, AXI DMA scatter/gather) in SystemVerilog RTL and Rust, validated byte-exact against upstream reference vectors and proven end-to-end to sustain ≥400 Mbit/s trace throughput under forced-overload testing.",
+        "Implemented ARMv7-R postmortem crash capture: hand-written exception-vector assembly, a CRC32-sealed fault record (registers, PC/LR, CP15 fault status) held in persistent memory across reset, and a host-side decoder — verified with a dedicated fault-injection test.",
+        "Built custom Bazel cross-toolchains (`aarch64-none-elf`, `arm-none-eabi`, VexRiscv RV32IMAC) and bare-metal ThreadX BSPs for both cores, with OpenOCD/JTAG bring-up and a Rust-based hardware test harness."
+      ]
+    },
+    {
+      "name": "mlir-nn-compiler",
+      "description": "Out-of-tree MLIR dialect and pass pipeline lowering a small neural-network graph (conv/matmul/relu) toward LLVM IR, built to gain hands-on compiler-authoring experience directly relevant to ML-accelerator toolchains.",
+      "url": "https://github.com/VincenzoCalabretta/mlir-nn-compiler",
+      "startDate": "2026-08-01",
+      "keywords": ["MLIR", "LLVM IR", "TableGen/ODS", "Compiler Passes", "Operator Fusion"],
+      "highlights": [
+        "Designed a custom `nn` dialect (conv2d, matmul, relu, add) in MLIR's ODS/TableGen system, including op verifiers and an `nn-opt` driver tool for running and testing passes in isolation.",
+        "Implementing a hardware-motivated operator-fusion pass (conv → bias-add → relu) modeling the kind of rewrite an ML-accelerator compiler backend applies before scheduling/codegen.",
+        "Building out lowering from the custom dialect through standard MLIR dialects to LLVM IR, with lit/FileCheck regression tests per pass."
+      ]
+    }
+  ],
+
   "publications": [
     {
       "name": "From design to delivery in three months: the fast development of a 3U CubeSat",
@@ -94,10 +134,25 @@
   ],
 
   "skills": [
+    { "name": "Compilers & Machine Learning Systems", "level": "category" },
+
+    { "name": "Compiler & IR Toolchains", "level": "group", "keywords": [
+        "MLIR: dialect and op design (ODS/TableGen), custom pass authoring, dialect conversion/lowering",
+        "LLVM IR fundamentals: SSA form, basic blocks, pass pipelines",
+        "GCC backend patching: atomic-builtin lowering for custom silicon targets",
+        "Cross-compilation toolchains, linker scripts, executable formats and memory layouts"
+    ]},
+
+    { "name": "ML Systems & Architectures", "level": "group", "keywords": [
+        "Operator-level compute/bandwidth characteristics of CNN, transformer and diffusion architectures",
+        "Operator fusion and quantization-aware lowering",
+        "Hardware-aware graph optimization for accelerator targets"
+    ]},
+
     { "name": "Flight Software & Embedded Systems", "level": "category" },
 
     { "name": "Programming Languages", "level": "group", "keywords": [
-        "C", "C++", "Rust", "Python", "MATLAB", "Starlark", "Lua"
+        "C", "C++", "Swift", "Rust", "Python", "MATLAB", "Starlark", "Lua"
     ]},
 
     { "name": "RTOS & Low-Level Systems", "level": "group", "keywords": [
@@ -156,50 +211,9 @@
         "Space debris risk analysis — MASTER, DRAMA"
     ]},
 
-    { "name": "GNC & Orbital Mechanics", "level": "group", "keywords": [
-        "Design and implementation of GNC algorithms in C/C++/Rust",
-        "Orbital and attitude dynamics simulation",
-        "Close operations and formation flying control"
-    ]},
-
     { "name": "Languages", "level": "group", "keywords": [
         "Italian (native)", "English (fluent)", "French (beginner)"
     ]}
-  ],
-
-  "collaborations": [
-    {
-      "name": "ESA – ESTEC Electric Propulsion Laboratory",
-      "location": "Noordwijk, Netherlands",
-      "description": "Verification test campaign of ESA-PROP3, including integrated test fire of the REGULUS ambipolar thruster.",
-      "logo": "logos/esa.svg"
-    },
-    {
-      "name": "SpaceX",
-      "location": "Vandenberg AFB, California",
-      "description": "Integration of SPEI-SATELLES with the Falcon 9 launch vehicle at the SpaceX cleanroom facilities.",
-      "logo": "logos/spacex.svg"
-    },
-    {
-      "name": "T4i – Technology for Propulsion and Innovation",
-      "location": "Padua, Italy",
-      "description": "Integration test of the REGULUS electric propulsion system on the ESA-PROP3 12U CubeSat platform.",
-      "logo": "logos/t4i.png",
-      "logoStyle": "width: 50px; height: 23px; display: block; margin: 0 auto"
-    },
-    {
-      "name": "D-Orbit",
-      "location": "Como, Italy",
-      "description": "Fit and deployment test of SPEI-SATELLES with the ION CubeSat Carrier.",
-      "logo": "logos/dorbit.svg"
-    },
-    {
-      "name": "Tyvak International",
-      "location": "Turin, Italy",
-      "description": "Thermal environmental test campaign and CommSys calibration of the SPEI-SATELLES 3U CubeSat.",
-      "logo": "logos/tyvak.png",
-      "logoStyle": "width: 200px; height: 22px; display: block; margin: 0 auto"
-    }
   ],
 
   "education": [

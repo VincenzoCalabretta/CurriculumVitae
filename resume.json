@@ -77,18 +77,17 @@
       "highlights": [
         "Brought up Rust `std` on a custom `armv7-rtems-eabihf` target, vendoring rustc's own `alloctests`/`coretests` suites and passing 997/998 tests on RTEMS 6.1 across alloc, collections, io, fs, thread, sync, time and ffi.",
         "Got the Tokio async runtime running on target, passing 2724/2725 of its upstream tests, by writing a custom `getrandom` backend and patching `mio`/`tokio` to disable Linux-specific socket flags and the `fallocate` syscall, neither of which RTEMS's Newlib libc provides.",
-        "Added LLVM coverage instrumentation infranstructure (memory layout and helpers) to the RTEMS BSP and migrated the full coverage pipeline to Bazel with CI."
+        "Added LLVM coverage instrumentation infranstructure (memory layout and helpers) to the BSP and migrated the full coverage pipeline to Bazel with CI."
       ]
     },
     {
       "name": "Real-Time ARM SoC Trace Capture System",
-      "description": "Real-time trace/debug system for a dual-core Cortex-A53/Cortex-R5F SoC (Zynq UltraScale+): a from-scratch Rust + SystemVerilog reimplementation of the Orbtrace protocol sustaining ≥400 Mbit/s trace capture, plus bare-metal crash-postmortem infrastructure and custom cross-toolchains.",
+      "description": "Real-time trace system for multicore Arm SoC: Rust + SystemVerilog reimplementation of the Orbtrace protocol sustaining ≥400 Mbit/s trace capture.",
       "url": "https://github.com/VincenzoCalabretta/zub_1cg",
       "keywords": ["SystemVerilog/RTL", "Real-Time Trace Capture", "AXI DMA", "ARMv7-R", "Bazel Cross-Toolchains", "Zynq UltraScale+"],
       "highlights": [
-        "Reimplemented the Orbtrace real-time trace-capture protocol (TPIU/SWO demux, COBS framing, AXI DMA scatter/gather) in SystemVerilog RTL and Rust, validated byte-exact against upstream reference vectors and proven end-to-end to sustain ≥400 Mbit/s trace throughput under forced-overload testing.",
-        "Implemented ARMv7-R postmortem crash capture: hand-written exception-vector assembly, a CRC32-sealed fault record (registers, PC/LR, CP15 fault status) held in persistent memory across reset, and a host-side decoder — verified with a dedicated fault-injection test.",
-        "Built custom Bazel cross-toolchains (`aarch64-none-elf`, `arm-none-eabi`, VexRiscv RV32IMAC) and bare-metal ThreadX BSPs for both cores, with OpenOCD/JTAG bring-up and a Rust-based hardware test harness."
+        "Reimplemented the Orbtrace real-time trace-capture protocol (TPIU/SWO demux, COBS framing, AXI DMA scatter/gather) in SystemVerilog RTL and Rust, validated byte-exact against upstream reference vectors and tested end-to-end to sustain ≥400 Mbit/s trace throughput under forced-overload testing.",
+        "ARMv7-R postmortem crash capture, implemented exception-vector assembly, a fault record held in persistent memory across resets, and a host-side decoder"
       ]
     },
     {
@@ -111,8 +110,7 @@
       ]
     }
   ],
-
-  "publications": [
+"publications": [
     {
       "name": "From design to delivery in three months: the fast development of a 3U CubeSat",
       "publisher": "74th IAC",
@@ -140,10 +138,7 @@
   ],
 
   "skills": [
-    { "name": "Compilers & Machine Learning Systems", "level": "category" },
-
-
-    { "name": "Flight Software & Embedded Systems", "level": "category" },
+    { "name": "Software Engineering & Embedded Systems", "level": "category" },
 
     { "name": "Programming Languages", "level": "group", "keywords": [
         "C", "C++", "Rust", "Python", "Nix", "Starlark", "Lua"

@@ -18,7 +18,8 @@
       "startDate": "2025-01-01",
       "highlights": [
         "Developing flight software for the [NYX visiting vehicle](https://www.exploration.space/nyx), scheduled to dock to the International Space Station in 2029.",
-        "Developed Flight Computer BSP, RTOS integration, C and C++ runtime to support Encore Flight Software framework.",
+        "Developed the ARM Flight Computer's Board Support Package and ThreadX RTOS integration, plus the C and C++ runtime, to support the Encore Flight Software framework.",
+        "Integrated the NetX Duo TCP/IP network stack on ThreadX for the Flight Computer, bringing up onboard networking used by the Encore Flight Software framework.",
         "Designed distributed consensus and voting logic across NYX's redundant flight computers for multi fault-tolerant state agreement, and synchronized shared state across the Flight Computers.",
         "Implementing the software controlling the Thermal Control System, Power and Environmental Control System.",
         "Integrated the [International Berthing and Docking Mechanism](https://rdw.com/newsroom/testing-campaign-for-redwires-international-berthing-and-docking-mechanism-successfully-completed/) and developed a simulator for automated testing.",
@@ -31,16 +32,16 @@
       "startDate": "2024-04-01",
       "endDate": "2025-01-01",
       "highlights": [
-        "Contributed PRs to the RTEMS 6 public mainline release.",
+        "Contributed PRs to the [RTEMS 6](https://www.rtems.org/) public mainline release.",
         "Extended GCC's atomic-builtin lowering to emit soft-atomic sequences for a custom silicon target lacking native atomic instructions, patching the backend's atomic expansion and validating generated codegen against the RTEMS SMP scheduler.",
         "Developed and qualified Board Support Packages to ECSS Class B specification.",
         "Developed Asymmetric Multiprocessing kernel module.",
-        "Developed custom [RTEMS](https://www.rtems.org/) solutions and provided Independent Validation and Verification support for European and international space companies."
+        "Provided Independent Validation and Verification support for European and international space companies."
       ]
     },
     {
-      "name": "Department of Aerospace Engineering, Systems Engineering research group",
-      "location": "PoliTO",
+      "name": "PoliTO, Space Systems Engineering research group",
+      "location": "Part time employment during Master's",
       "position": "AIV&T Manager SPEI-SATELLES",
       "startDate": "2023-01-01",
       "endDate": "2023-08-30",
@@ -52,8 +53,8 @@
       ]
     },
     {
-      "name": "Department of Aerospace Engineering, Systems Engineering research group",
-      "location": "PoliTO",
+      "name": "PoliTO, Space Systems Engineering research group",
+      "location": "Part time employment during Master's",
       "position": "Avionics Systems Engineer",
       "startDate": "2021-09-01",
       "endDate": "2023-03-31",
@@ -160,6 +161,7 @@
 
     { "name": "RTOS & Low-Level Systems", "level": "group", "keywords": [
         "RTEMS internals: scheduler, object management, interrupt subsystem",
+        "ThreadX (Eclipse ThreadX): BSP and kernel bring-up, NetX Duo TCP/IP stack integration",
         "Board Support Package development and qualification",
         "SMP and AMP multiprocessing extensions",
         "SPARC/LEON, ARM-64/32, PowerPC architectures",

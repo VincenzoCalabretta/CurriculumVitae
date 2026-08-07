@@ -72,13 +72,10 @@
       "name": "Rust std + Tokio Runtime Port to RTEMS",
       "description": "Ported Rust's standard library and the Tokio async runtime to RTEMS (no prior existing working implementation) validated by running rustc's std test suite and Tokio's upstream test suite on-target.",
       "url": "https://github.com/VincenzoCalabretta/reproducible_nix_rtems",
-      "startDate": "2026-04-30",
-      "endDate": "2026-05-29",
       "keywords": ["Rust", "RTEMS", "build-std", "Tokio", "Target Specification", "LLVM Coverage", "Bazel"],
       "highlights": [
         "Brought up Rust `std` on a custom `armv7-rtems-eabihf` target, vendoring rustc's own `alloctests`/`coretests` suites and passing 997/998 tests on RTEMS 6.1 across alloc, collections, io, fs, thread, sync, time and ffi.",
-         TODO: Reelaborate the following, I dont understand it -> to gate Linux-only socket and `fallocate` assumptions absent from RTEMS's Newlib libc."
-        "Got the Tokio async runtime running on target, passing 2724/2725 of its upstream tests. To do so, the project contain a custom `getrandom` and patched `mio`/`tokio` to gate Linux-only socket and `fallocate` assumptions absent from RTEMS's Newlib libc.",
+        "Got the Tokio async runtime running on target, passing 2724/2725 of its upstream tests, by writing a custom `getrandom` backend and patching `mio`/`tokio` to disable Linux-specific socket flags and the `fallocate` syscall, neither of which RTEMS's Newlib libc provides.",
         "Added LLVM coverage instrumentation infranstructure (memory layout and helpers) to the RTEMS BSP and migrated the full coverage pipeline to Bazel with CI."
       ]
     },
@@ -86,7 +83,6 @@
       "name": "Real-Time ARM SoC Trace Capture System",
       "description": "Real-time trace/debug system for a dual-core Cortex-A53/Cortex-R5F SoC (Zynq UltraScale+): a from-scratch Rust + SystemVerilog reimplementation of the Orbtrace protocol sustaining ≥400 Mbit/s trace capture, plus bare-metal crash-postmortem infrastructure and custom cross-toolchains.",
       "url": "https://github.com/VincenzoCalabretta/zub_1cg",
-      "startDate": "2026-08-01",
       "keywords": ["SystemVerilog/RTL", "Real-Time Trace Capture", "AXI DMA", "ARMv7-R", "Bazel Cross-Toolchains", "Zynq UltraScale+"],
       "highlights": [
         "Reimplemented the Orbtrace real-time trace-capture protocol (TPIU/SWO demux, COBS framing, AXI DMA scatter/gather) in SystemVerilog RTL and Rust, validated byte-exact against upstream reference vectors and proven end-to-end to sustain ≥400 Mbit/s trace throughput under forced-overload testing.",
@@ -94,10 +90,26 @@
         "Built custom Bazel cross-toolchains (`aarch64-none-elf`, `arm-none-eabi`, VexRiscv RV32IMAC) and bare-metal ThreadX BSPs for both cores, with OpenOCD/JTAG bring-up and a Rust-based hardware test harness."
       ]
     },
+    {
+      "name": "MLIR-based INT8 Matrix Accelerator (mlir_matrix)",
+      "description": "Proof-of-concept INT8 matrix accelerator for the Avnet ZUBoard 1CG (Zynq UltraScale+): a custom MLIR dialect lowering to both AArch64 and an 8-lane SystemVerilog MAC engine over AXI DMA, benchmarked from a bare-metal C++ harness on a Cortex-A53 core.",
+      "url": "TODO: https://github.com/VincenzoCalabretta/mlir_matrix",
+      "keywords": ["MLIR", "LLVM", "SystemVerilog", "AXI DMA", "Zynq UltraScale+", "Bazel", "C++"],
+      "highlights": [
+        "Defined a MLIR dialect (`mmaccel.matmul`) with two lowering paths from the same op: AArch64 loops and a call into an FPGA-offload runtime.",
+        "Built an 8-lane SystemVerilog MAC engine with AXI DMA scatter/gather; A benchmark harness checks CPU and accelerator output for equality and performance comparison."
+      ]
+    },
+    {
+      "name": "dotfiles-nix",
+      "url": "TODO: https://github.com/VincenzoCalabretta/mlir_matrix",
+      "description": "My current tools of the trade, if it may be of intrest to you",
+      "keywords": ["Nix Flakes", "Nvim", "Tmux", "Custom DAP", "MCPs"],
+      "highlights": [
+        "Declarative, configuration for the full dev-setup in daily use: shell, neovim, tmux, window manager, terminal, and a local LLM stack, versioned as a single flake."
+      ]
+    }
   ],
-
-  TODO: Add the new mlir_matrix project
-  TODO: Add dotfiles
 
   "publications": [
     {
@@ -138,8 +150,8 @@
 
     { "name": "Compiler, IR & Build Toolchains", "level": "group", "keywords": [
         "GCC backend patching: atomic-builtin lowering for custom silicon targets",
-        "LLVM fundamentals, MLIR, custom instructions", TODO: check if this is correct and if it can be written better
-        "Cross-compilation toolchains, linker scripts, executable formats and memory layouts"
+        "LLVM/MLIR fundamentals: custom dialect and pass design, lowering to hardware-specific instructions",
+        "Cross-compilation toolchains, linker scripts, executable formats and memory layouts",
         "Deterministic and hermetic cross-compilation toolchains with Bazel",
         "Development environment management with Nix",
         "QEMU, use and definition of new targets",

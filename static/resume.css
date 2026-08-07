@@ -20,22 +20,22 @@
     --font-mono:    'JetBrains Mono', 'Courier New', monospace;
 
     /* Sizes intentionally small — matches 9pt LaTeX original */
-    --sz-base:  9.5pt;
-    --sz-sm:    8.5pt;
-    --sz-xs:    7.8pt;
-    --sz-h1:    22pt;
-    --sz-h2:    8.5pt;   /* uppercase small caps section titles */
-    --sz-h3:    9.5pt;
+    --sz-base:  9.1pt;
+    --sz-sm:    8.2pt;
+    --sz-xs:    7.5pt;
+    --sz-h1:    20pt;
+    --sz-h2:    8.3pt;   /* uppercase small caps section titles */
+    --sz-h3:    9.3pt;
 
-    --lead:     1.4;
+    --lead:     1.33;
 
     /* Page geometry matching \usepackage[margin=0.5in] */
     --margin-x: 4mm;
     --margin-y: 4mm;
     --page-w:   210mm;
 
-    --gap-section: 0.65rem;
-    --gap-entry:   0.5rem;
+    --gap-section: 0.72rem;
+    --gap-entry:   0.44rem;
 }
 
 /* ── RESET ───────────────────────────────────────────────────── */
@@ -67,7 +67,8 @@ main {
 @media print {
     html, body { background: white; font-size: 9pt; }
     main { padding: 5mm 5mm; max-width: none; }
-    .cv-section, .cv-entry, .cv-org-block { page-break-inside: avoid; }
+    .cv-entry, .cv-org-block, .skills-group, .cv-prose-list li { page-break-inside: avoid; }
+    .cv-section__title { page-break-after: avoid; }
     a { color: inherit; text-decoration: none; }
 }
 
@@ -83,8 +84,8 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 
 /* ── HEADER ──────────────────────────────────────────────────── */
 .cv-header {
-    padding-bottom: 0.45rem;
-    margin-bottom: 0.5rem;
+    padding-bottom: 0.3rem;
+    margin-bottom: 0.35rem;
     border-bottom: 1.5px solid var(--black);
 }
 
@@ -109,21 +110,24 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
     margin-top: 0.2rem;
 }
 
-/* Contact list — vertical bulleted list */
+/* Contact list — single-line horizontal row, wraps if needed */
 .cv-header__contact {
     display: flex;
-    flex-direction: column; /* Stack items vertically */
-    gap: 0.15rem;           /* Spacing between each contact line */
-    margin-top: 0.5rem;     /* Space between the subtitle and the list */
-    padding-left: 1.2rem;   /* Indent to make room for bullets */
-    list-style-type: disc;  /* Show standard round bullets */
-    font-size: 0.9rem;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.2rem 1.1rem;     /* Row gap / column gap */
+    margin-top: 0.35rem;    /* Space between the subtitle and the list */
+    padding-left: 0;
+    list-style: none;
+    font-size: 0.82rem;
     color: var(--mid);
 }
 
 .contact-item {
-    display: list-item;
-    line-height: 1.4;
+    display: inline-flex;
+    align-items: center;
+    line-height: 1.3;
 }
 
 .contact-icon {
@@ -154,8 +158,8 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
     text-transform: uppercase;
     letter-spacing: 0.14em;
     color: var(--black);
-    padding-bottom: 0.18rem;
-    margin-bottom: 0.32rem;
+    padding-bottom: 0.12rem;
+    margin-bottom: 0.22rem;
     border-bottom: 1px solid var(--black);
 }
 
@@ -271,8 +275,8 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
     font-size: 0.88rem;
     color: var(--mid);
     font-style: italic;
-    margin-bottom: 0.2rem;
-    line-height: 1.35;
+    margin-bottom: 0.18rem;
+    line-height: 1.31;
 }
 
 .cv-entry__highlights {
@@ -284,8 +288,8 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
     position: relative;
     padding-left: 0.85rem;
     margin-bottom: 0.06rem;
-    font-size: 0.9rem;
-    line-height: 1.36;
+    font-size: 0.89rem;
+    line-height: 1.31;
     color: var(--ink);
 }
 
@@ -344,20 +348,20 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 
 /* Category block — like \subsection* with dashed underline */
 .skills-category {
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.35rem;
 }
 
 .skills-category__title {
     column-span: all;
     font-family: var(--font-display);
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--black);
-    padding-bottom: 0.1rem;
-    margin-top: 0.35rem;
-    margin-bottom: 0.28rem;
+    padding-bottom: 0.08rem;
+    margin-top: 0.22rem;
+    margin-bottom: 0.18rem;
     border-bottom: 1px dashed var(--rule);
 }
 
@@ -370,15 +374,15 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 /* Named sub-group (e.g. "Programming languages:") */
 .skills-group {
     break-inside: avoid;
-    margin-bottom: 0.28rem;
+    margin-bottom: 0.26rem;
 }
 
 .skills-group__label {
     font-family: var(--font-display);
-    font-size: 0.84rem;
+    font-size: 0.82rem;
     font-weight: 700;
     color: var(--black);
-    margin-bottom: 0.06rem;
+    margin-bottom: 0.04rem;
 }
 
 /* Inline bullet list under a sub-group */
@@ -391,9 +395,9 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 }
 
 .skills-inline li {
-    font-size: 0.87rem;
+    font-size: 0.86rem;
     color: var(--ink);
-    line-height: 1.35;
+    line-height: 1.26;
     padding-left: 0.65rem;
     position: relative;
 }

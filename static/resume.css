@@ -23,7 +23,7 @@
     --sz-base:  9.1pt;
     --sz-sm:    8.2pt;
     --sz-xs:    7.5pt;
-    --sz-h1:    20pt;
+    --sz-h1:    23pt;
     --sz-h2:    8.3pt;   /* uppercase small caps section titles */
     --sz-h3:    9.3pt;
 
@@ -35,7 +35,7 @@
     --page-w:   210mm;
 
     --gap-section: 0.72rem;
-    --gap-entry:   0.44rem;
+    --gap-entry:   0.65rem;
 }
 
 /* ── RESET ───────────────────────────────────────────────────── */
@@ -84,9 +84,8 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 
 /* ── HEADER ──────────────────────────────────────────────────── */
 .cv-header {
-    padding-bottom: 0.3rem;
+    padding-bottom: 1.5rem;
     margin-bottom: 0.35rem;
-    border-bottom: 1.5px solid var(--black);
 }
 
 .cv-header__top {
@@ -107,7 +106,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
     font-size: 0.95rem;
     font-style: italic;
     color: var(--mid);
-    margin-top: 0.2rem;
+    margin-top: 0.5rem;
 }
 
 /* Contact list — single-line horizontal row, wraps if needed */
@@ -500,16 +499,16 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .cv-ground-track {
     position: absolute;
     /* Align to the top right, matching your page margins */
-    top: var(--margin-y);
-    right: var(--margin-x);
+    top: -2rem;
+    right: -3rem;
     
     /* Control the size (adjust width to make it bigger/smaller) */
-    width: 350px; 
+    width: 600px;
     height: auto;
     
     /* Push it to the background and make it subtle */
     z-index: -1;
-    opacity: 0.12; /* Increase this number if it's too faint */
+    opacity: 0.17; /* Increase this number if it's too faint */
     
     /* Ensure it doesn't block text selection/clicks */
     pointer-events: none; 
@@ -519,6 +518,6 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 @media print {
     .cv-ground-track {
         /* Some browsers need this to print semi-transparent elements well */
-        opacity: 0.25; 
+        opacity: 0.17;
     }
 }

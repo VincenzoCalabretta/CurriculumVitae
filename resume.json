@@ -14,13 +14,13 @@
   "work": [
     {
       "name": "The Exploration Company",
+      "url": "https://www.exploration.space/",
       "position": "NYX Capsule Flight Software Engineer",
       "startDate": "2025-01-01",
       "highlights": [
         "Developing flight software for the [NYX visiting vehicle](https://www.exploration.space/nyx), scheduled to dock to the International Space Station in 2029.",
-        "Developed the ARM Flight Computer's Board Support Package and ThreadX RTOS integration, plus the C and C++ runtime, to support the Encore Flight Software framework.",
-        "Integrated the NetX Duo TCP/IP network stack on ThreadX for the Flight Computer, bringing up onboard networking used by the Encore Flight Software framework.",
-        "Designed distributed consensus and voting logic across NYX's redundant flight computers for multi fault-tolerant state agreement, and synchronized shared state across the Flight Computers.",
+        "Developed the ARM Flight Computer's Board Support Package and RTOS integration, plus the C and C++ runtime, to support the Flight Software framework.",
+        "Contributed to the design of distributed consensus cross NYX's redundant flight computers for multi fault-tolerant state agreement and syncronization.",
         "Implementing the software controlling the Thermal Control System, Power and Environmental Control System.",
         "Integrated the [International Berthing and Docking Mechanism](https://rdw.com/newsroom/testing-campaign-for-redwires-international-berthing-and-docking-mechanism-successfully-completed/) and developed a simulator for automated testing.",
         "Developed a declarative MBSE code-generation tool to support implementation and qualification of the on-board software."
@@ -28,6 +28,7 @@
     },
     {
       "name": "Embedded Brains GmbH",
+      "url": "https://embedded-brains.de/en/",
       "position": "RTEMS Kernel Software Engineer",
       "startDate": "2024-04-01",
       "endDate": "2025-01-01",
@@ -41,6 +42,7 @@
     },
     {
       "name": "PoliTO, Space Systems Engineering research group",
+      "url": "https://www.dimeas.polito.it/en/research/research_groups/design_of_aerospace_systems_and_technologies",
       "location": "Part time employment during Master's",
       "position": "AIV&T Manager SPEI-SATELLES",
       "startDate": "2023-01-01",
@@ -54,6 +56,7 @@
     },
     {
       "name": "PoliTO, Space Systems Engineering research group",
+      "url": "https://www.dimeas.polito.it/en/research/research_groups/design_of_aerospace_systems_and_technologies",
       "location": "Part time employment during Master's",
       "position": "Avionics Systems Engineer",
       "startDate": "2021-09-01",
@@ -71,7 +74,7 @@
   "projects": [
     {
       "name": "Rust std + Tokio Runtime Port to RTEMS",
-      "description": "Ported Rust's standard library and the Tokio async runtime to RTEMS (no prior existing working implementation) validated by running rustc's std test suite and Tokio's upstream test suite on-target.",
+      "description": "Ported Rust's standard library and the Tokio async runtime to RTEMS, for the first time enabling complex rust applications on the RTOS.",
       "url": "https://github.com/VincenzoCalabretta/reproducible_nix_rtems",
       "keywords": ["Rust", "RTEMS", "build-std", "Tokio", "Target Specification", "LLVM Coverage", "Bazel"],
       "highlights": [
@@ -159,15 +162,14 @@
         "ThreadX (Eclipse ThreadX): BSP and kernel bring-up, NetX Duo TCP/IP stack integration",
         "Board Support Package development and qualification",
         "SMP and AMP multiprocessing extensions",
-        "SPARC/LEON, ARM-64/32, PowerPC architectures",
-        "Bare metal driver development, MPU/MMU configuration",
-        "U-boot, ARM multi-level bootloaders"
+        "SPARC/LEON, ARM-64/32 architectures",
+        "Bare metal driver development, MPU/MMU configuration"
     ]},
 
     { "name": "Real-Time Application Development", "level": "group", "keywords": [
         "Real-time, interrupt-driven application development in C and C++",
         "Byzantine fault-tolerant distributed architectures (async and sync)",
-        "Memory-safe patterns, static allocation, deterministic execution patterns",
+        "Memory-safe patterns, deterministic execution patterns",
         "Watchdog supervision, health monitoring and autonomous fault recovery"
     ]},
 
@@ -175,9 +177,8 @@
     { "name": "Debugging & Profiling", "level": "group", "keywords": [
         "Lauterbach Trace32, Segger J-Link, OpenProbe hardware debuggers",
         "GDB remote debugging, GDB customization through the Python subsystem",
-        "Hardware trace, logic and protocol analyzers",
-        "AddressSanitizer, ThreadSanitizer, UBSan",
-        "Execution time profiling, WCET measurement"
+        "Hardware trace, logic and protocol analyzers, LLVM XRay",
+        "Vast range of static analyzers"
     ]},
 
     { "name": "Flight Software Frameworks", "level": "group", "keywords": [
@@ -185,15 +186,11 @@
         "Odyssey Space Research ENCORE Flight Software Framework"
     ]},
 
-    { "name": "Communication Interfaces", "level": "group", "keywords": [
-        "MIL-STD-1553", "SpaceWire", "SPI (single/dual/quad/octo)", "USART (RS232 / RS422 / RS485)", "CAN"
-    ]},
-
     { "name": "Space Systems Engineering", "level": "category" },
 
     { "name": "Qualification & IV&V", "level": "group", "keywords": [
         "Test suite development for NASA SRP and ESA ECSS Class A/B qualification",
-        "Static and formal analysis tools (CBMC, MISRA-C checkers)",
+        "Static and formal analysis tools",
         "End-to-end space product development lifecycle (Phase 0/A to E)",
         "Verification plan design and test campaign execution"
     ]},
@@ -217,7 +214,7 @@
       "studyType": "Master's Degree",
       "startDate": "2021-01-01",
       "endDate": "2023-04-01",
-      "summary": "Thesis: *Development and Verification of an Imaging System for PocketQube Satellites*"
+      "summary": "Thesis: Development and Verification of an Imaging System for PocketQube Satellites"
     },
     {
       "institution": "Polytechnic University of Turin",
@@ -226,7 +223,7 @@
       "studyType": "Bachelor's Degree",
       "startDate": "2017-01-01",
       "endDate": "2021-01-01",
-      "summary": "Thesis: *In-situ space debris detection using a CubeSat based LiDAR*"
+      "summary": "Thesis: In-situ space debris detection using a CubeSat based LIDAR"
     }
   ]
 }

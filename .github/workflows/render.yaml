@@ -1,4 +1,4 @@
-name: "Render Resume"
+name: "Render Application Documents"
 on:
   push:
     branches:
@@ -30,10 +30,10 @@ jobs:
             experimental-features = nix-command flakes
             trusted-users = root runner
       
-      - run: nix develop --command just pdf
+      - run: nix develop --command just pdfs
       
       # Forgejo natively supports the v3 API without issues.
       - uses: actions/upload-artifact@v3
         with:
-          name: resume-pdf
+          name: application-pdfs
           path: "*.pdf"

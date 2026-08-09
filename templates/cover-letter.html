@@ -1,0 +1,47 @@
+{% set letter = load_data(path=page.extra.cover_letter_data) %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ letter.basics.name }} | Cover Letter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="../resume.css" />
+</head>
+<body>
+<main class="cover-letter">
+    <img class="cv-ground-track cover-letter__ground-track" src="../images/ground_track.svg" alt="" aria-hidden="true" />
+
+    <header class="cv-header cover-letter__header">
+        <div class="cv-header__top">
+            <h1>{{ letter.basics.name }}</h1>
+            {% if letter.basics.label %}<span class="cv-header__label">{{ letter.basics.label }}</span>{% endif %}
+        </div>
+        <ul class="cv-header__contact">
+            {% if letter.basics.email %}<li class="contact-item"><code>{{ letter.basics.email }}</code></li>{% endif %}
+            {% if letter.basics.phone %}<li class="contact-item"><code>{{ letter.basics.phone }}</code></li>{% endif %}
+        </ul>
+    </header>
+
+    <section class="cover-letter__meta">
+        <address>
+            <strong>{{ letter.recipient.name }}</strong><br />
+            {{ letter.recipient.organization }}<br />
+            {% for line in letter.recipient.address %}{{ line }}{% if not loop.last %}<br />{% endif %}{% endfor %}
+        </address>
+        <time datetime="{{ letter.date }}">{{ letter.date | date(format="%d %B %Y") }}</time>
+    </section>
+
+    {% if letter.subject %}<p class="cover-letter__subject">{{ letter.subject }}</p>{% endif %}
+
+    <article class="cover-letter__body">
+        <p>{{ letter.greeting }}</p>
+        {% for paragraph in letter.paragraphs %}<div>{{ paragraph | markdown | safe }}</div>{% endfor %}
+        <p class="cover-letter__closing">{{ letter.closing }}</p>
+        <p class="cover-letter__signature">{{ letter.basics.name }}</p>
+    </article>
+</main>
+</body>
+</html>

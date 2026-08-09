@@ -86,7 +86,7 @@
     {
       "name": "Rust std + Tokio Runtime Port to RTEMS",
       "description": "Ported Rust's standard library and the Tokio async runtime to RTEMS, for the first time enabling complex rust applications on the RTOS.",
-      "url": "https://github.com/VincenzoCalabretta/reproducible_nix_rtems",
+      "url": "https://github.com/VincenzoCalabretta/rust_rtems_std_tokio",
       "keywords": ["Rust", "RTEMS", "build-std", "Tokio", "Target Specification", "LLVM Coverage", "Bazel"],
       "highlights": [
         "Brought up Rust `std` on a custom `armv7-rtems-eabihf` target, vendoring rustc's `alloctests`/`coretests` suites and passing 997/998 tests on RTEMS 6.1 across alloc, collections, io, fs, thread, sync, time and ffi.",

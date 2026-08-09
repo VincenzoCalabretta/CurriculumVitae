@@ -561,3 +561,57 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
     border: 0;
     font-size: 0;
 }
+
+/* ── COVER LETTER ───────────────────────────────────────────── */
+.cover-letter { min-height: 287mm; padding-top: 8mm; }
+
+.cover-letter__ground-track { top: -4.5rem; right: -7rem; width: 510px; opacity: 0.12; }
+
+.cover-letter__header {
+    padding-bottom: 1.1rem;
+    margin-bottom: 0;
+    border-bottom: 1px solid var(--black);
+}
+
+.cover-letter__header h1 { font-size: 20pt; }
+.cover-letter__header .cv-header__label { font-size: 0.92rem; margin-top: 0.35rem; }
+
+.cover-letter__meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+    margin: 1.4rem 0 1.25rem;
+    font-size: 0.94rem;
+    line-height: 1.38;
+}
+
+.cover-letter__meta address { font-style: normal; }
+
+.cover-letter__meta time {
+    font-family: var(--font-mono);
+    font-size: var(--sz-xs);
+    color: var(--light);
+    white-space: nowrap;
+    padding-top: 0.15rem;
+}
+
+.cover-letter__subject {
+    font-family: var(--font-display);
+    font-size: 0.94rem;
+    font-weight: 700;
+    padding-bottom: 0.28rem;
+    margin-bottom: 0.9rem;
+    border-bottom: 1px solid var(--rule-light);
+}
+
+.cover-letter__body { max-width: 172mm; font-size: 10.2pt; line-height: 1.38; }
+.cover-letter__body > p, .cover-letter__body > div { margin-bottom: 0.78rem; }
+.cover-letter__body div p { margin: 0; }
+.cover-letter__closing { margin-top: 1.15rem; margin-bottom: 1.65rem !important; }
+.cover-letter__signature { font-family: var(--font-display); font-size: 0.98rem; font-weight: 700; }
+
+@media print {
+    .cover-letter { min-height: 0; padding-top: 7mm; }
+    .cover-letter__body { font-size: 10pt; }
+}

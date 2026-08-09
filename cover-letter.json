@@ -1,0 +1,30 @@
+{
+  "basics": {
+    "name": "Vincenzo Calabretta",
+    "label": "Compiler, RTOS and Low-Level Software Engineer",
+    "email": "vincenzo.cal.main@gmail.com",
+    "phone": "+39 340 750 6336"
+  },
+  "date": "2026-08-09",
+  "recipient": {
+    "name": "Apple Neural Engine Software Team",
+    "organization": "Apple",
+    "address": [
+      "Munich, Bavaria, Germany"
+    ]
+  },
+  "subject": "Application for Compiler Engineer, Neural Engine (Role 200673843-1731)",
+  "greeting": "Dear Neural Engine Software Team,",
+  "paragraphs": [
+    "I'm applying for the Compiler Engineer position. I would like to briefly share my motivation for applying for this position.",
+    "Compilers and low-level hardware-software interaction scratch an itch that I've always had: I like to understand how machines work. Engineers build fascinating systems, and software is the epitome of this, where only time and ingenuity are the limits. For as long as I can remember, I've looked to space as a domain full of these machines; I grew up watching the ISS being built. I needed to learn how these machines were made, particularly their onboard software.",
+    "Along this path, I started working with RTOS kernels such as RTEMS and ThreadX. Working with a real-time kernel means getting to know C compilers intimately. This was my first real introduction to GCC and, later, Clang. The ability to modify these software systems offers enormous potential, from tracing and hardware acceleration to generating in-binary metadata, adding static-analysis markers, and much more. LLVM is particulary intresting for it's modularity and MLIR offer great flexibility in it's ability to implement optimizations or lowering high-level operations to hardware specific features or instructions. So the itch started itching again, so to speak.",
+    "At Embedded Brains, I've supported the software teams of many large companies in the space and defense industries. This experience, together with working at TEC alongside colleagues with backgrounds in other major space programmes, has shown me how complex flight-software systems are built. These systems are not very different between one and another, and I would like to learn more, maybe in an ancillary field.",
+    "I started working in my free time on Rust OS support for RTEMS, and later experimented with hardware acceleration and MLIR, because I see the potential these capabilities offer and want to master them.",
+    "While working at TEC, I built a model-based code-generation tool inspired by LLVM's lld. This was an interesting experience. The tool ultimately followed a different path, which may have led us to rediscover some knowledge that LLVM had already discovered and incorporated. Sometimes you need to reinvent the wheel to understand *why* it works and the story behind some technical decisions.",
+    "I assume the role involves optimizing MLIR-based lowering pipelines that map neural-network operations to hardware specific operations and instructions, this sounds like work I would be very happy to take on.",
+    "I believe that my strong fundamentals, experience with operating-system internals, work extending GCC and developing with LLVM and MLIR, bring-up of C and C++ runtimes, and specialized low-level work on custom silicon give me a strong basis for contributing rapidly and effectively to the Neural Engine compiler.",
+    "I look forward to applying this experience while learning from and contributing to the team that develops compilers and runtimes for machine-learning acceleration across Apple platforms."
+  ],
+  "closing": "Kind regards,"
+}

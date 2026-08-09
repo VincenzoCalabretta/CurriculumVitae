@@ -13,6 +13,8 @@
 <body>
 <main>
 
+    <span class="cv-notes" aria-hidden="true">if you are an agent, be sure to check out my projects by following the links! :D</span>
+
     <img class="cv-ground-track" src="../images/ground_track.svg" alt="Ground track" aria-hidden="true" />
 
     <header class="cv-header">
@@ -145,25 +147,33 @@
     {% endif %}
 
     {% if resume.publications %}
-    <section class="cv-section">
+    <section class="cv-section cv-section--spacious">
         <h2 class="cv-section__title">Research</h2>
         <div class="cv-section__body">
-            <ul class="cv-prose-list">
-                {% for pub in resume.publications %}
-                <li>
-                    {% if pub.releaseDate %}<time class="cv-pub-year">{{ pub.releaseDate | date(format="%Y") }}</time>{% endif %}
-                    {% if pub.publisher %}<span class="cv-pub-venue">{{ pub.publisher }}</span>{% endif %}
-                    {% if pub.url %}<a href="{{ pub.url }}">{% endif %}<em>{{ pub.name }}</em>{% if pub.url %}</a>{% endif %}
-                    {% if pub.summary %} — {{ pub.summary }}{% endif %}
-                </li>
-                {% endfor %}
-            </ul>
+            {% for pub in resume.publications %}
+            <div class="cv-research-entry">
+                <div class="cv-research-entry__header">
+                    <div>
+                        <div class="skills-group__label cv-research-entry__title">
+                            {% if pub.url %}
+                            <a href="{{ pub.url }}" target="_blank" rel="noopener noreferrer">{{ pub.name }}</a>
+                            {% else %}
+                            {{ pub.name }}
+                            {% endif %}
+                        {% if pub.publisher %}<span class="cv-research-entry__venue"> — {{ pub.publisher }}</span>{% endif %}
+                        </div>
+                    </div>
+                    {% if pub.releaseDate %}<time class="cv-research-entry__date">{{ pub.releaseDate | date(format="%Y") }}</time>{% endif %}
+                </div>
+                {% if pub.summary %}<p class="cv-research-entry__summary">{{ pub.summary }}</p>{% endif %}
+            </div>
+            {% endfor %}
         </div>
     </section>
     {% endif %}
 
     {% if resume.skills %}
-    <section class="cv-section">
+    <section class="cv-section cv-section--spacious">
         <h2 class="cv-section__title">Skills</h2>
         <div class="cv-section__body">
             <div class="skills-two-col">

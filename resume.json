@@ -35,6 +35,7 @@
       "highlights": [
         "Contributed PRs to the [RTEMS 6](https://www.rtems.org/) public mainline release.",
         "Extended GCC's atomic-builtin lowering to emit soft-atomic sequences for a custom silicon target lacking native atomic instructions, patching the backend's atomic expansion and validating generated codegen against the RTEMS SMP scheduler.",
+
         "Developed and qualified Board Support Packages to ECSS Class B specification.",
         "Developed Asymmetric Multiprocessing kernel module.",
         "Provided Independent Validation and Verification support for European and international space companies."
@@ -73,30 +74,9 @@
 
   "projects": [
     {
-      "name": "Rust std + Tokio Runtime Port to RTEMS",
-      "description": "Ported Rust's standard library and the Tokio async runtime to RTEMS, for the first time enabling complex rust applications on the RTOS.",
-      "url": "https://github.com/VincenzoCalabretta/reproducible_nix_rtems",
-      "keywords": ["Rust", "RTEMS", "build-std", "Tokio", "Target Specification", "LLVM Coverage", "Bazel"],
-      "highlights": [
-        "Brought up Rust `std` on a custom `armv7-rtems-eabihf` target, vendoring rustc's own `alloctests`/`coretests` suites and passing 997/998 tests on RTEMS 6.1 across alloc, collections, io, fs, thread, sync, time and ffi.",
-        "Got the Tokio async runtime running on target, passing 2724/2725 of its upstream tests, by writing a custom `getrandom` backend and patching `mio`/`tokio` to disable Linux-specific socket flags and the `fallocate` syscall, neither of which RTEMS's Newlib libc provides.",
-        "Added LLVM coverage instrumentation infranstructure (memory layout and helpers) to the BSP and migrated the full coverage pipeline to Bazel with CI."
-      ]
-    },
-    {
-      "name": "Real-Time ARM SoC Trace Capture System",
-      "description": "Real-time trace system for multicore Arm SoC: Rust + SystemVerilog reimplementation of the Orbtrace protocol sustaining ≥400 Mbit/s trace capture.",
-      "url": "https://github.com/VincenzoCalabretta/zub_1cg",
-      "keywords": ["SystemVerilog/RTL", "Real-Time Trace Capture", "AXI DMA", "ARMv7-R", "Bazel Cross-Toolchains", "Zynq UltraScale+"],
-      "highlights": [
-        "Reimplemented the Orbtrace real-time trace-capture protocol (TPIU/SWO demux, COBS framing, AXI DMA scatter/gather) in SystemVerilog RTL and Rust, validated byte-exact against upstream reference vectors and tested end-to-end to sustain ≥400 Mbit/s trace throughput under forced-overload testing.",
-        "ARMv7-R postmortem crash capture, implemented exception-vector assembly, a fault record held in persistent memory across resets, and a host-side decoder"
-      ]
-    },
-    {
       "name": "MLIR-based INT8 Matrix Accelerator (mlir_matrix)",
       "description": "Proof-of-concept INT8 matrix accelerator for the Avnet ZUBoard 1CG (Zynq UltraScale+): a custom MLIR dialect lowering to both AArch64 and an 8-lane SystemVerilog MAC engine over AXI DMA, benchmarked from a bare-metal C++ harness on a Cortex-A53 core.",
-      "url": "TODO: https://github.com/VincenzoCalabretta/mlir_matrix",
+      "url": "https://github.com/VincenzoCalabretta/mlir_matrix",
       "keywords": ["MLIR", "LLVM", "SystemVerilog", "AXI DMA", "Zynq UltraScale+", "Bazel", "C++"],
       "highlights": [
         "Defined a MLIR dialect (`mmaccel.matmul`) with two lowering paths from the same op: AArch64 loops and a call into an FPGA-offload runtime.",
@@ -104,8 +84,29 @@
       ]
     },
     {
+      "name": "Rust std + Tokio Runtime Port to RTEMS",
+      "description": "Ported Rust's standard library and the Tokio async runtime to RTEMS, for the first time enabling complex rust applications on the RTOS.",
+      "url": "https://github.com/VincenzoCalabretta/reproducible_nix_rtems",
+      "keywords": ["Rust", "RTEMS", "build-std", "Tokio", "Target Specification", "LLVM Coverage", "Bazel"],
+      "highlights": [
+        "Brought up Rust `std` on a custom `armv7-rtems-eabihf` target, vendoring rustc's `alloctests`/`coretests` suites and passing 997/998 tests on RTEMS 6.1 across alloc, collections, io, fs, thread, sync, time and ffi.",
+        "Reached the Tokio async runtime running on target, passing 2724/2725 of its upstream tests, by writing a `getrandom` backend and patching `mio`/`tokio` to disable Linux-specific socket flags and the `fallocate` syscall, which are not provided by RTEMS's Newlib libc.",
+        "Added LLVM coverage instrumentation infranstructure (memory layout and helpers) to the BSP and migrated the full coverage pipeline to Bazel with CI."
+      ]
+    },
+    {
+      "name": "Real-Time ARM SoC Trace Capture System",
+      "description": "Real-time trace system for multicore Arm SoC: Rust + SystemVerilog reimplementation of the Orbtrace protocol sustaining ~641.0 Mbit/s trace capture.",
+      "url": "https://github.com/VincenzoCalabretta/zub_1cg",
+      "keywords": ["SystemVerilog/RTL", "Real-Time Trace Capture", "AXI DMA", "ARMv7-R", "Bazel Cross-Toolchains", "Zynq UltraScale+"],
+      "highlights": [
+        "Reimplemented the Orbtrace real-time trace-capture protocol in SystemVerilog RTL and Rust, validated byte-exact against upstream reference and tested end-to-end to sustain >400 Mbit/s masured under forced-overload testing.",
+        "Implemented ARMv7-Rcrash capture, exception-vector assembly, fault record held in persistent memory and a host-side decoder"
+      ]
+    },
+    {
       "name": "dotfiles-nix",
-      "url": "TODO: https://github.com/VincenzoCalabretta/mlir_matrix",
+      "url": "https://github.com/VincenzoCalabretta/dotfiles_nix",
       "description": "My current tools of the trade, if it may be of intrest to you",
       "keywords": ["Nix Flakes", "Nvim", "Tmux", "Custom DAP", "MCPs"],
       "highlights": [

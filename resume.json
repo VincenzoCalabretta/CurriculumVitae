@@ -1,7 +1,7 @@
 {
   "basics": {
     "name": "Vincenzo Calabretta",
-    "label": "Flight Software & RTOS Engineer - RTEMS Internals, Toolchains, Safety critical software.",
+    "label": "Flight Software & RTOS Engineer - OS Internals, Toolchains, Safety critical software.",
     "email": "vincenzo.cal.main@gmail.com",
     "phone": "+39 340 750 6336",
     "profiles": [
@@ -18,12 +18,12 @@
       "position": "NYX Capsule Flight Software Engineer",
       "startDate": "2025-01-01",
       "highlights": [
-        "Developing flight software for the [NYX visiting vehicle](https://www.exploration.space/nyx), scheduled to dock to the International Space Station in 2029.",
-        "Developed the ARM Flight Computer's Board Support Package and RTOS integration, plus the C and C++ runtime, to support the Flight Software framework.",
-        "Contributed to the design of distributed consensus cross NYX's redundant flight computers for multi fault-tolerant state agreement and syncronization.",
+        "Developing flight software in C++ for the [NYX visiting vehicle](https://www.exploration.space/nyx), scheduled to dock to the International Space Station in 2029.",
+        "Developed the ARM Flight Computer's Board Support Package and RTOS integration, plus the C and C++ runtime, to support the Flight Software framework being used.",
+        "Developed distributed consensus cross NYX's redundant flight computers for multi fault-tolerant state agreement and syncronization.",
         "Implementing the software controlling the Thermal Control System, Power and Environmental Control System.",
         "Integrated the [International Berthing and Docking Mechanism](https://rdw.com/newsroom/testing-campaign-for-redwires-international-berthing-and-docking-mechanism-successfully-completed/) and developed a simulator for automated testing.",
-        "Developed a declarative MBSE code-generation tool to support implementation and qualification of the on-board software."
+        "Developed a declarative MBSE code-generation tool to support implementation and qualification of the on-board software inspired by LLVM's ld."
       ]
     },
     {
@@ -34,10 +34,9 @@
       "endDate": "2025-01-01",
       "highlights": [
         "Contributed PRs to the [RTEMS 6](https://www.rtems.org/) public mainline release.",
-        "Extended GCC's atomic-builtin lowering to emit soft-atomic sequences for a custom silicon target lacking native atomic instructions, patching the backend's atomic expansion and validating generated codegen against the RTEMS SMP scheduler.",
-
+        "Extended GCC's atomic-builtin lowering to emit soft-atomic sequences for a custom silicon target",
+        "Developed Asymmetric Multiprocessing kernel extension.",
         "Developed and qualified Board Support Packages to ECSS Class B specification.",
-        "Developed Asymmetric Multiprocessing kernel module.",
         "Provided Independent Validation and Verification support for European and international space companies."
       ]
     },
@@ -67,20 +66,28 @@
         "ESA-Prop3 is a 12U CubeSat test platform to evaluate effects of electric propulsion systems on spacecraft avionics.",
         "Designed platform avionics system architecture, developed on-board software, handled reviews with ESTEC Electric Propulsion laboratory.",
         "Planned and conducted the integration test campaign with [Regulus-ePS](https://www.t4innovation.com/regulus-electric-propulsion/) and the commissioning test campaign at ESA-EPL, Noordwijk",
-        "Received research scholarship: *Development of a 12U CubeSat test platform* — Polytechnic University of Turin."
+        "Received research scholarship: *Development of a 12U CubeSat test platform*"
       ]
     }
   ],
 
   "projects": [
     {
+      "name": "Contributions to GCC and LLVM",
+      "url": "https://patchwork.ozlabs.org/project/gcc/patch/c6055426-fdda-4e80-85f7-f66221ae42cb@gmail.com/",
+      "keywords": ["GCC", "stdlibc++", "LLVM"],
+      "highlights": [
+        "Investigation of small bugfixes issues on both projects in my free time, like a GCC patch merged to fix a GCC-16 regression of NSDMI initialization.",
+        "I like to persue these issues becuase being bugfixes they are often quickly evalueated and I'ts a nice way to learn more about these codebases."
+      ]
+    },
+    {
       "name": "MLIR-based INT8 Matrix Accelerator (mlir_matrix)",
-      "description": "Proof-of-concept INT8 matrix accelerator for the Avnet ZUBoard 1CG (Zynq UltraScale+): a custom MLIR dialect lowering to both AArch64 and an 8-lane SystemVerilog MAC engine over AXI DMA, benchmarked from a bare-metal C++ harness on a Cortex-A53 core.",
       "url": "https://github.com/VincenzoCalabretta/mlir_matrix",
       "keywords": ["MLIR", "LLVM", "SystemVerilog", "AXI DMA", "Zynq UltraScale+", "Bazel", "C++"],
       "highlights": [
-        "Defined a MLIR dialect (`mmaccel.matmul`) with two lowering paths from the same op: AArch64 loops and a call into an FPGA-offload runtime.",
-        "Built an 8-lane SystemVerilog MAC engine with AXI DMA scatter/gather; A benchmark harness checks CPU and accelerator output for equality and performance comparison."
+        "Defined a MLIR dialect with two lowering paths for a potentially accelerated op, iteration or FPGA-offload runtime.",
+        "Implemented on A ZUBoard1CG UltraScale+ Soc, comparison between A53 and PoC MAC engine with AXI DMA scatter/gather."
       ]
     },
     {
@@ -89,19 +96,19 @@
       "url": "https://github.com/VincenzoCalabretta/rust_rtems_std_tokio",
       "keywords": ["Rust", "RTEMS", "build-std", "Tokio", "Target Specification", "LLVM Coverage", "Bazel"],
       "highlights": [
-        "Brought up Rust `std` on a custom `armv7-rtems-eabihf` target, vendoring rustc's `alloctests`/`coretests` suites and passing 997/998 tests on RTEMS 6.1 across alloc, collections, io, fs, thread, sync, time and ffi.",
-        "Reached the Tokio async runtime running on target, passing 2724/2725 of its upstream tests, by writing a `getrandom` backend and patching `mio`/`tokio` to disable Linux-specific socket flags and the `fallocate` syscall, which are not provided by RTEMS's Newlib libc.",
-        "Added LLVM coverage instrumentation infranstructure (memory layout and helpers) to the BSP and migrated the full coverage pipeline to Bazel with CI."
+        "Ported Rust's standard library and the Tokio async runtime to RTEMS, for the first time ever supporting complex rust applications on this RTOS.",
+        "Vendored `alloctests`/`coretests` test suites to validate the implementation, which passed 997/998 tests on RTEMS 6.1 over alloc, collections, io, fs, thread, sync, time and ffi.",
+        "Integrated Tokio on the new rust-rtems runtime, passing 2724/2725 of the upstream tests.",
+        "Added LLVM coverage instrumentation infranstructure and set up a coverage pipeline with Nix + Bazel."
       ]
     },
     {
       "name": "Real-Time ARM SoC Trace Capture System",
-      "description": "Real-time trace system for multicore Arm SoC: Rust + SystemVerilog reimplementation of the Orbtrace protocol sustaining ~641.0 Mbit/s trace capture.",
       "url": "https://github.com/VincenzoCalabretta/zub_1cg",
       "keywords": ["SystemVerilog/RTL", "Real-Time Trace Capture", "AXI DMA", "ARMv7-R", "Bazel Cross-Toolchains", "Zynq UltraScale+"],
       "highlights": [
-        "Reimplemented the Orbtrace real-time trace-capture protocol in SystemVerilog RTL and Rust, validated byte-exact against upstream reference and tested end-to-end to sustain >400 Mbit/s masured under forced-overload testing.",
-        "Implemented ARMv7-Rcrash capture, exception-vector assembly, fault record held in persistent memory and a host-side decoder"
+        "Reimplemented the Orbtrace trace-capture protocol in SystemVerilog RTL and Rust, validated against upstream reference and tested to sustain >640 Mbit/s trace acquisition troughput.",
+	"Developed and deployed on an UltraScale+ SoC"
       ]
     },
     {
@@ -110,7 +117,7 @@
       "description": "My current tools of the trade, if it may be of intrest to you",
       "keywords": ["Nix Flakes", "Nvim", "Tmux", "Custom DAP", "MCPs"],
       "highlights": [
-        "Declarative, configuration for the full dev-setup in daily use: shell, neovim, tmux, window manager, terminal, and a local LLM stack, versioned as a single flake."
+        "Dotfiles configuration for my dev setup, mostrly neovim, tmux and other goodies."
       ]
     }
   ],
@@ -149,27 +156,26 @@
     ]},
 
     { "name": "Compiler, IR & Build Toolchains", "level": "group", "keywords": [
-        "GCC backend patching: atomic-builtin lowering for custom silicon targets",
-        "LLVM/MLIR fundamentals: custom dialect and pass design, lowering to hardware-specific instructions",
         "Cross-compilation toolchains, linker scripts, executable formats and memory layouts",
         "Deterministic and hermetic cross-compilation toolchains with Bazel",
+        "GCC backend patching: atomic-builtin lowering for custom silicon targets",
+        "LLVM/MLIR fundamentals: custom dialect and pass design, lowering to hardware-specific instructions",
         "Development environment management with Nix",
-        "QEMU, use and definition of new targets",
         "CBMC bounded model checking, formal verification"
     ]},
 
     { "name": "RTOS & Low-Level Systems", "level": "group", "keywords": [
         "RTEMS internals: scheduler, object management, interrupt subsystem",
-        "ThreadX (Eclipse ThreadX): BSP and kernel bring-up, NetX Duo TCP/IP stack integration",
+        "ThreadX: BSP, kernel bring-up and integration to custom c++ runtime",
         "Board Support Package development and qualification",
-        "SMP and AMP multiprocessing extensions",
-        "SPARC/LEON, ARM-64/32 architectures",
+        "Development of custom SMP and AMP multiprocessing kernel extensions",
+        "SPARC, LEON, ARM-64/32 architectures",
         "Bare metal driver development, MPU/MMU configuration"
     ]},
 
     { "name": "Real-Time Application Development", "level": "group", "keywords": [
         "Real-time, interrupt-driven application development in C and C++",
-        "Byzantine fault-tolerant distributed architectures (async and sync)",
+        "Byzantine fault-tolerant distributed architectures",
         "Memory-safe patterns, deterministic execution patterns",
         "Watchdog supervision, health monitoring and autonomous fault recovery"
     ]},
@@ -179,7 +185,7 @@
         "Lauterbach Trace32, Segger J-Link, OpenProbe hardware debuggers",
         "GDB remote debugging, GDB customization through the Python subsystem",
         "Hardware trace, logic and protocol analyzers, LLVM XRay",
-        "Vast range of static analyzers"
+        "Static analyzers"
     ]},
 
     { "name": "Flight Software Frameworks", "level": "group", "keywords": [

@@ -146,17 +146,20 @@
 
   "skills": [
     { "name": "Programming Languages", "level": "group", "keywords": [
-        "C", "C++", "Rust", "Python", "Nix", "Starlark", "Lua"
+        "C", "C++", "Rust", "Python", "Nix", "Starlark", "Lua", "Arm32/64 assembly","\n",
+	"Strong C professional experience working and contributing on kernels and GCC codebases",
+	"Strong C++ professional experience working on certified real time flight software"
     ]},
 
     { "name": "RTOS & Low-Level Systems", "level": "group", "keywords": [
         "Linux kernel development and patching",
+        "Linux driver developent and performance benchmarking.",
         "RTEMS internals: scheduler, object management, interrupt subsystem",
         "ThreadX: BSP, kernel bring-up and integration to custom c++ runtime",
         "Development of custom SMP and AMP multiprocessing kernel extensions",
         "Board Support Package development and qualification",
         "SPARC, LEON, ARM-64/32 architectures",
-        "Bare metal driver development, MPU/MMU configuration"
+        "Development of custom C and Cpp runtimes: custom allocation, stack unwinding, exception handling, addition of profiling instrumentation."
     ]},
 
     { "name": "Compiler, IR & Build Toolchains", "level": "group", "keywords": [
@@ -169,6 +172,12 @@
         "Development of distributed automated test setups"
     ]},
 
+    { "name": "Virutalization and hardware emulation", "level": "group", "keywords": [
+	"Qemu expertise, ability to develop and define new boards/targets",
+	"Implemented/adapted VIRT-IO drivers adapted for inter-processor communication",
+	"Deployed GPU passtrough in KVM",
+	"Experience as a user of the XtratumM hypervisor"
+    ]},
 
     { "name": "Real-Time Application Development", "level": "group", "keywords": [
         "Real-time, interrupt-driven application development in C and C++",
@@ -182,7 +191,8 @@
         "Lauterbach Trace32, Segger J-Link, OpenProbe hardware debuggers",
         "GDB remote debugging, GDB customization through the Python subsystem",
         "Hardware trace, logic and protocol analyzers, LLVM XRay",
-        "Experience with a wide range of static analyzers"
+        "Experience with a wide range of static analyzers",
+        "The common profiling/inspections tools of the trade: perf, valgrind, objdump, strace, ftace and others"
     ]},
 
     { "name": "Flight Software Frameworks", "level": "group", "keywords": [
@@ -199,9 +209,9 @@
 
 
     { "name": "Self hosted infranstructure", "level": "group", "keywords": [
-        "wip"
+        "I've been self hosting my own developer infrastructure for more than a decade, physical server, proxomox hypervisor which hosts:",
+	"Forgejo repository and CI runners, Seafile cloud storage, S3 equivalent storage, deployment containers for personal projects, inference containers for local llm models. Managed and accessed trought a self managed wireshark vpm, gated by an openbsd bastion."
     ]},
-
 
     { "name": "Languages", "level": "group", "keywords": [
         "Italan (native)", "English (fluent)", "French (beginner)"

@@ -77,8 +77,7 @@
       "url": "https://patchwork.ozlabs.org/project/gcc/patch/c6055426-fdda-4e80-85f7-f66221ae42cb@gmail.com/",
       "keywords": ["GCC", "stdlibc++", "LLVM"],
       "highlights": [
-        "Investigation of small bugfixes issues on both projects in my free time, like a GCC patch merged to fix a GCC-16 regression of NSDMI initialization.",
-        "I like to persue these issues becuase being bugfixes they are often quickly evalueated and I'ts a nice way to learn more about these codebases."
+        "Investigation of small bugfixes issues on both projects in my free time, like a GCC patch merged to fix a GCC-16 regression of NSDMI initialization."
       ]
     },
     {
@@ -92,13 +91,12 @@
     },
     {
       "name": "Rust std + Tokio Runtime Port to RTEMS",
-      "description": "Ported Rust's standard library and the Tokio async runtime to RTEMS, for the first time enabling complex rust applications on the RTOS.",
       "url": "https://github.com/VincenzoCalabretta/rust_rtems_std_tokio",
       "keywords": ["Rust", "RTEMS", "build-std", "Tokio", "Target Specification", "LLVM Coverage", "Bazel"],
       "highlights": [
         "Ported Rust's standard library and the Tokio async runtime to RTEMS, for the first time ever supporting complex rust applications on this RTOS.",
-        "Vendored `alloctests`/`coretests` test suites to validate the implementation, which passed 997/998 tests on RTEMS 6.1 over alloc, collections, io, fs, thread, sync, time and ffi.",
-        "Integrated Tokio on the new rust-rtems runtime, passing 2724/2725 of the upstream tests.",
+        "Vendored `alloctests`/`coretests` test suites to validate the implementation, which passed all 998 tests on RTEMS 6.1 over alloc, collections, io, fs, thread, sync, time and ffi.",
+        "Integrated Tokio on the new rust-rtems runtime, passing all 2725 of the upstream tests.",
         "Added LLVM coverage instrumentation infranstructure and set up a coverage pipeline with Nix + Bazel."
       ]
     },
@@ -107,17 +105,15 @@
       "url": "https://github.com/VincenzoCalabretta/zub_1cg",
       "keywords": ["SystemVerilog/RTL", "Real-Time Trace Capture", "AXI DMA", "ARMv7-R", "Bazel Cross-Toolchains", "Zynq UltraScale+"],
       "highlights": [
-        "Reimplemented the Orbtrace trace-capture protocol in SystemVerilog RTL and Rust, validated against upstream reference and tested to sustain >640 Mbit/s trace acquisition troughput.",
-	"Developed and deployed on an UltraScale+ SoC"
+        "Reimplemented the Orbtrace trace-capture protocol in SystemVerilog RTL and Rust, validated against upstream reference and tested to sustain >640 Mbit/s trace acquisition troughput."
       ]
     },
     {
       "name": "dotfiles-nix",
       "url": "https://github.com/VincenzoCalabretta/dotfiles_nix",
-      "description": "My current tools of the trade, if it may be of intrest to you",
       "keywords": ["Nix Flakes", "Nvim", "Tmux", "Custom DAP", "MCPs"],
       "highlights": [
-        "Dotfiles configuration for my dev setup, mostrly neovim, tmux and other goodies."
+        "Dotfiles configuration for my dev setup, mostrly neovim, compiler explorer,  tmux and other goodies, if it may be of intrest to you"
       ]
     }
   ],
@@ -149,29 +145,30 @@
   ],
 
   "skills": [
-    { "name": "Software Engineering & Embedded Systems", "level": "category" },
-
     { "name": "Programming Languages", "level": "group", "keywords": [
         "C", "C++", "Rust", "Python", "Nix", "Starlark", "Lua"
     ]},
 
-    { "name": "Compiler, IR & Build Toolchains", "level": "group", "keywords": [
-        "Cross-compilation toolchains, linker scripts, executable formats and memory layouts",
-        "Deterministic and hermetic cross-compilation toolchains with Bazel",
-        "GCC backend patching: atomic-builtin lowering for custom silicon targets",
-        "LLVM/MLIR fundamentals: custom dialect and pass design, lowering to hardware-specific instructions",
-        "Development environment management with Nix",
-        "CBMC bounded model checking, formal verification"
-    ]},
-
     { "name": "RTOS & Low-Level Systems", "level": "group", "keywords": [
+        "Linux kernel development and patching",
         "RTEMS internals: scheduler, object management, interrupt subsystem",
         "ThreadX: BSP, kernel bring-up and integration to custom c++ runtime",
-        "Board Support Package development and qualification",
         "Development of custom SMP and AMP multiprocessing kernel extensions",
+        "Board Support Package development and qualification",
         "SPARC, LEON, ARM-64/32 architectures",
         "Bare metal driver development, MPU/MMU configuration"
     ]},
+
+    { "name": "Compiler, IR & Build Toolchains", "level": "group", "keywords": [
+        "Cross-compilation toolchains, linker scripts, executable formats and memory layouts",
+        "Experience in both LLVM and GCC codebases and ability do develop custom extensions",
+        "MLIR: custom dialect and pass design, lowering to hardware-specific instructions",
+        "Deterministic and hermetic cross-compilation toolchains with Bazel",
+        "Development environment management with Nix",
+        "CBMC bounded model checking, TLA+ and experience with formal verification",
+        "Development of distributed automated test setups"
+    ]},
+
 
     { "name": "Real-Time Application Development", "level": "group", "keywords": [
         "Real-time, interrupt-driven application development in C and C++",
@@ -185,7 +182,7 @@
         "Lauterbach Trace32, Segger J-Link, OpenProbe hardware debuggers",
         "GDB remote debugging, GDB customization through the Python subsystem",
         "Hardware trace, logic and protocol analyzers, LLVM XRay",
-        "Static analyzers"
+        "Experience with a wide range of static analyzers"
     ]},
 
     { "name": "Flight Software Frameworks", "level": "group", "keywords": [
@@ -193,23 +190,21 @@
         "Odyssey Space Research ENCORE Flight Software Framework"
     ]},
 
-    { "name": "Space Systems Engineering", "level": "category" },
-
     { "name": "Qualification & IV&V", "level": "group", "keywords": [
+        "Experience with NASA Computer Based Control systems requirements",
         "Test suite development for NASA SRP and ESA ECSS Class A/B qualification",
-        "Static and formal analysis tools",
         "End-to-end space product development lifecycle (Phase 0/A to E)",
         "Verification plan design and test campaign execution"
     ]},
 
-    { "name": "Systems Engineering", "level": "group", "keywords": [
-        "Document-based and model-based Systems Engineering (MBSE)",
-        "Avionics architecture design and on-board software requirements",
-        "Space debris risk analysis — MASTER, DRAMA"
+
+    { "name": "Self hosted infranstructure", "level": "group", "keywords": [
+        "wip"
     ]},
 
+
     { "name": "Languages", "level": "group", "keywords": [
-        "Italian (native)", "English (fluent)", "French (beginner)"
+        "Italan (native)", "English (fluent)", "French (beginner)"
     ]}
   ],
 
